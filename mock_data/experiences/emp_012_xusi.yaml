@@ -1,0 +1,25 @@
+# 徐四（emp_012）经历骨架 —— 前端监控与体验治理 proj_011
+user_id: emp_012
+name: 徐四
+project_id: proj_011
+
+a_class_links:
+  - { knowledge_id: A_emp012_001, topic: 前端监控, contributed_date: 2026-11-23, authority: L2, resolved: 4, unresolved: 2 }
+  - { knowledge_id: A_emp012_002, topic: 组件库治理, contributed_date: 2026-11-23, authority: L2, resolved: 2, unresolved: 2 }
+  - { knowledge_id: A_emp012_003, topic: 构建提速, contributed_date: 2026-11-24, authority: L2, resolved: 6, unresolved: 1 }
+  - { knowledge_id: A_emp012_004, topic: 懒加载优化, contributed_date: 2026-11-25, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp012_005, topic: 首屏性能, contributed_date: 2026-11-26, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp012_006, topic: 单元测试, contributed_date: 2026-11-27, authority: L2, resolved: 2, unresolved: 0 }
+
+weeks:
+  - week: 2026-W48
+    phase: 构建性能与首屏体验优化
+    fragments:
+      - { fragment_id: F_emp012_20261123_1, date: 2026-11-23, type: text, topic: 前端监控, experience_type: decision, summary: 对比自建埋点与第三方监控，确定自建方案以便按业务字段做归因，并保留第三方作为兜底, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp012_20261123_2, date: 2026-11-23, type: text, topic: 前端监控, experience_type: result, summary: 接入错误上报与 SourceMap 反解，线上 JS 异常可定位到具体版本与代码行，修复周期缩短, contains_sensitive: false, derived_experience: A_emp012_001, pushed_public: false }
+      - { fragment_id: F_emp012_20261123_3, date: 2026-11-23, type: text, topic: 组件库治理, experience_type: result, summary: 清理组件库中三个重复的日期选择器实现，统一表单校验协议，组件维护成本下降, contains_sensitive: false, derived_experience: A_emp012_002, pushed_public: false }
+      - { fragment_id: F_emp012_20261124, date: 2026-11-24, type: text, topic: 构建提速, experience_type: result, summary: 把构建从全量打包改为按路由分块并开启缓存，CI 构建时间从六分钟降到两分钟内, contains_sensitive: false, derived_experience: A_emp012_003, pushed_public: true }
+      - { fragment_id: F_emp012_20261125, date: 2026-11-25, type: text, topic: 懒加载优化, experience_type: result, summary: 列表页图片改为视口懒加载并设置占位骨架，首屏请求数减少四成，滚动卡顿明显缓解, contains_sensitive: false, derived_experience: A_emp012_004, pushed_public: false }
+      - { fragment_id: F_emp012_20261126, date: 2026-11-26, type: text, topic: 首屏性能, experience_type: result, summary: 首屏接口合并并做服务端缓存，配合资源预加载，移动端首屏可交互时间从三秒降到两秒内, contains_sensitive: false, derived_experience: A_emp012_005, pushed_public: true }
+      - { fragment_id: F_emp012_20261127_1, date: 2026-11-27, type: text, topic: 单元测试, experience_type: result, summary: 为构建插件与路由守卫补测试，覆盖缓存失效与权限分支，构建回归问题提前暴露, contains_sensitive: false, derived_experience: A_emp012_006, pushed_public: false }
+      - { fragment_id: F_emp012_20261127_2, date: 2026-11-27, type: text, topic: 前端监控, experience_type: reflection, summary: 复盘监控与性能预算联动：把首屏与包体积纳入发布门禁，比事后排查更有效, contains_sensitive: false, derived_experience: null, pushed_public: false }

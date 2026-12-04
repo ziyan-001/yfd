@@ -1,0 +1,26 @@
+user_id: emp_012
+nickname: 徐四
+domain: it
+role: 前端开发
+active: true
+expert_topics:
+  - 前端监控
+  - 组件库治理
+  - 构建提速
+  - 懒加载优化
+  - 首屏性能
+  - 单元测试
+representative_track_record:
+  topic: 构建提速
+  resolve_rate: 0.86
+  resolved: 6
+  unresolved: 1
+  authority_level: L2
+  note: 用持久化缓存 + 依赖预构建把冷启动构建压到三分钟内
+total_resolved: 24
+total_unresolved: 11
+avg_resolve_rate: 0.68
+influence_score: 0.68
+avatar_description: 一位深耕前端构建与性能优化的工程师，关注构建缓存、懒加载与异常治理
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

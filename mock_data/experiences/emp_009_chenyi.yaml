@@ -1,0 +1,25 @@
+# 陈一（emp_009）经历骨架 —— 支付对账平台 proj_010
+user_id: emp_009
+name: 陈一
+project_id: proj_010
+
+a_class_links:
+  - { knowledge_id: A_emp009_001, topic: 分布式事务, contributed_date: 2026-11-23, authority: L1, resolved: 7, unresolved: 2 }
+  - { knowledge_id: A_emp009_002, topic: 幂等与防重, contributed_date: 2026-11-23, authority: L2, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp009_003, topic: 消息积压治理, contributed_date: 2026-11-24, authority: L2, resolved: 5, unresolved: 2 }
+  - { knowledge_id: A_emp009_004, topic: 死信与重试, contributed_date: 2026-11-25, authority: L2, resolved: 4, unresolved: 1 }
+  - { knowledge_id: A_emp009_005, topic: 消息队列削峰, contributed_date: 2026-11-26, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp009_006, topic: 数据库慢查询治理, contributed_date: 2026-11-27, authority: L3, resolved: 0, unresolved: 0 }
+
+weeks:
+  - week: 2026-W48
+    phase: 支付对账链路事务一致性治理
+    fragments:
+      - { fragment_id: F_emp009_20261123_1, date: 2026-11-23, type: text, topic: 分布式事务, experience_type: decision, summary: 对比 TCC、本地消息表与 Saga 三种方案，结合支付回调与账务入账的时效要求确定采用本地消息表加最终一致, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp009_20261123_2, date: 2026-11-23, type: text, topic: 分布式事务, experience_type: result, summary: 支付下单与账务入账改为本地消息表驱动，消息落库与业务写同事务，消费端按业务单号幂等并支持回查补偿, contains_sensitive: false, derived_experience: A_emp009_001, pushed_public: true }
+      - { fragment_id: F_emp009_20261124_1, date: 2026-11-24, type: text, topic: 幂等与防重, experience_type: result, summary: 支付回调按渠道流水号加业务单号建唯一键，重复回调直接返回成功且不重复记账，压测下重复请求拦截率百分之百, contains_sensitive: false, derived_experience: A_emp009_002, pushed_public: false }
+      - { fragment_id: F_emp009_20261124_2, date: 2026-11-24, type: text, topic: 消息积压治理, experience_type: result, summary: 定位对账消息积压源于单分区消费串行，扩容消费者并拆分对账批次后积压从百万级降到万级, contains_sensitive: false, derived_experience: A_emp009_003, pushed_public: false }
+      - { fragment_id: F_emp009_20261125, date: 2026-11-25, type: text, topic: 死信与重试, experience_type: pitfall, summary: 对账消息重试未设上限导致死信堆积，补充指数退避与最大重试次数，并把死信转入人工核对队列, contains_sensitive: false, derived_experience: A_emp009_004, pushed_public: false }
+      - { fragment_id: F_emp009_20261126, date: 2026-11-26, type: text, topic: 消息队列削峰, experience_type: result, summary: 大促前把对账任务改为按商户分片异步消费，峰值写入压力下降约六成，账务库连接数保持稳定, contains_sensitive: false, derived_experience: A_emp009_005, pushed_public: true }
+      - { fragment_id: F_emp009_20261127_1, date: 2026-11-27, type: text, topic: 数据库慢查询治理, experience_type: result, summary: 对账明细查询按商户号与账期建联合索引，去掉函数包裹字段，单次查询从秒级降到百毫秒内, contains_sensitive: false, derived_experience: A_emp009_006, pushed_public: false }
+      - { fragment_id: F_emp009_20261127_2, date: 2026-11-27, type: text, topic: 分布式事务, experience_type: reflection, summary: 复盘最终一致方案的观测缺口：需补消息堆积、回查失败与对账差异三类告警，否则问题只能靠人工发现, contains_sensitive: false, derived_experience: null, pushed_public: false }

@@ -1,0 +1,341 @@
+# 王五（emp_003）日报 —— 覆盖全部在职工作日
+# 弧线：构建提速 → 微前端拆分 → 首屏性能 → 规范沉淀 → 月度回顾；预置「懒加载优化」经验 last_verified 超 180 天，11-26 呼应时效标灰。
+# 每条 summary 50-150 字。
+
+user_id: emp_003
+name: 王五
+employment: { start_date: 2026-10-19, end_date: 2026-11-27, workdays: 30 }
+
+daily_reports:
+  - report_id: DR_emp003_20261019
+    date: 2026-10-19
+    fragments: [F_emp003_20261019]
+    derived_experiences: []
+    pushed_public_refs: [crawl:cnblogs_fe_build]
+    contains_sensitive: false
+    summary: 分析前端构建耗时瓶颈，定位到依赖预构建与 TS 全量类型检查是主要耗时，计划拆分并行构建；检索到公开的前端构建提速资料，已收藏参考。
+    status: confirmed
+    created_at: 2026-10-19 18:00:00
+    confirmed_at: 2026-10-19 18:30:00
+
+  - report_id: DR_emp003_20261020
+    date: 2026-10-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 与后端约定客户服务前端的接口契约变更，确认估值查询页面的字段与错误码口径，推进联调排期到本周四，联调排期已同步后端负责人。
+    status: confirmed
+    created_at: 2026-10-20 18:00:00
+    confirmed_at: 2026-10-20 18:30:00
+
+  - report_id: DR_emp003_20261021
+    date: 2026-10-21
+    fragments: [F_emp003_20261021]
+    derived_experiences: [A_emp003_001]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 优化后构建耗时由 6 分钟降至 1 分半，截图对比明显下降，验证通过；记录并行拆分与缓存策略要点，整理为团队构建规范。
+    status: confirmed
+    created_at: 2026-10-21 18:00:00
+    confirmed_at: 2026-10-21 18:30:00
+
+  - report_id: DR_emp003_20261022
+    date: 2026-10-22
+    fragments: [F_emp003_20261022]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 记录增量构建与缓存策略的取舍，明确 CI 与本地开发的缓存边界，避免缓存污染导致产物不一致，形成规范条目。
+    status: confirmed
+    created_at: 2026-10-22 18:00:00
+    confirmed_at: 2026-10-22 18:30:00
+
+  - report_id: DR_emp003_20261023
+    date: 2026-10-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 处理客户移动端一个白屏问题，定位到资源加载失败的兜底缺失，已补降级提示与重试逻辑，灰度观察两日无复发。
+    status: confirmed
+    created_at: 2026-10-23 18:00:00
+    confirmed_at: 2026-10-23 18:30:00
+
+  - report_id: DR_emp003_20261026
+    date: 2026-10-26
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 评估前端监控接入方案，梳理错误率、首屏与可交互时间等性能指标的采集口径，输出选型对比初稿，选型初稿已发前端团队评审。
+    status: confirmed
+    created_at: 2026-10-26 18:00:00
+    confirmed_at: 2026-10-26 18:30:00
+
+  - report_id: DR_emp003_20261027
+    date: 2026-10-27
+    fragments: [F_emp003_20261027]
+    derived_experiences: []
+    pushed_public_refs: [crawl:cnblogs_micro_frontend]
+    contains_sensitive: false
+    summary: 评估微前端方案，结合多业务线（客户服务、信息披露、净值查询）决定按业务域拆分子应用；比对公开微前端实践资料。
+    status: confirmed
+    created_at: 2026-10-27 18:00:00
+    confirmed_at: 2026-10-27 18:30:00
+
+  - report_id: DR_emp003_20261028
+    date: 2026-10-28
+    fragments: [F_emp003_20261028]
+    derived_experiences: [A_emp003_002]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 完成首个子应用拆分验证，主应用加载正常、样式未串扰，暂无线上反馈；持续观察一周，确认无回归后纳入微前端拆分基线。
+    status: confirmed
+    created_at: 2026-10-28 18:00:00
+    confirmed_at: 2026-10-28 18:30:00
+
+  - report_id: DR_emp003_20261029
+    date: 2026-10-29
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 协助排查信息披露页的一个富文本渲染异常，调整 sanitize 白名单规则，修复后回归通过并补充对应单测用例。
+    status: confirmed
+    created_at: 2026-10-29 18:00:00
+    confirmed_at: 2026-10-29 18:30:00
+
+  - report_id: DR_emp003_20261030
+    date: 2026-10-30
+    fragments: [F_emp003_20261030]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 踩坑记录：子应用样式隔离失效导致全局样式污染，定位到未开启 CSS Module，已修复并在工程化规范中补充强制开启要求。
+    status: confirmed
+    created_at: 2026-10-30 18:00:00
+    confirmed_at: 2026-10-30 18:30:00
+
+  - report_id: DR_emp003_20261102
+    date: 2026-11-02
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 参加前端月度分享会，准备构建提速与微前端拆分的经验汇报材料，整理数据对比与踩坑清单，定稿后发团队，汇报材料已定稿发团队。
+    todo: [完成构建提速经验汇报材料定稿]
+    status: confirmed
+    created_at: 2026-11-02 18:00:00
+    confirmed_at: 2026-11-02 18:30:00
+
+  - report_id: DR_emp003_20261103
+    date: 2026-11-03
+    fragments: [F_emp003_20261103]
+    derived_experiences: []
+    pushed_public_refs: [crawl:cnblogs_first_screen]
+    contains_sensitive: false
+    summary: 截图记录首屏加载性能瀑布图，定位阻塞资源集中在首屏 JS 与字体文件，制定按需加载方案；检索公开首屏性能资料参考。
+    status: confirmed
+    created_at: 2026-11-03 18:00:00
+    confirmed_at: 2026-11-03 18:30:00
+
+  - report_id: DR_emp003_20261104
+    date: 2026-11-04
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 与设计侧对齐净值查询页的改版交互细节，输出高保真评审意见，确认无重大阻塞后下周进入开发排期，改版需求已排入下周开发排期。
+    status: confirmed
+    created_at: 2026-11-04 18:00:00
+    confirmed_at: 2026-11-04 18:30:00
+
+  - report_id: DR_emp003_20261105
+    date: 2026-11-05
+    fragments: [F_emp003_20261105]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 反思历史的「懒加载优化」经验是否仍适用于当前微前端架构，发现部分结论偏旧，标记待重新验证，暂不作为推荐经验展示。
+    status: confirmed
+    created_at: 2026-11-05 18:00:00
+    confirmed_at: 2026-11-05 18:30:00
+
+  - report_id: DR_emp003_20261106
+    date: 2026-11-06
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 跟进一个前端构建缓存偶发失效问题，排查 CI 缓存命中策略，定位到 lockfile 变更未触发重建，已修复并观察两日。
+    status: confirmed
+    created_at: 2026-11-06 18:00:00
+    confirmed_at: 2026-11-06 18:30:00
+
+  - report_id: DR_emp003_20261109
+    date: 2026-11-09
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 梳理客户服务前端的性能指标基线，确定首屏与可交互时间的优化目标，明确下周按优先级推进的优化排期，优化排期已同步团队确认。
+    status: confirmed
+    created_at: 2026-11-09 18:00:00
+    confirmed_at: 2026-11-09 18:30:00
+
+  - report_id: DR_emp003_20261110
+    date: 2026-11-10
+    fragments: [F_emp003_20261110]
+    derived_experiences: [A_emp003_004]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 首屏资源按需加载上线，FCP 下降约 40%，验证通过；记录资源拆分与预加载策略要点，整理为前端性能优化清单。
+    status: confirmed
+    created_at: 2026-11-10 18:00:00
+    confirmed_at: 2026-11-10 18:30:00
+
+  - report_id: DR_emp003_20261111
+    date: 2026-11-11
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 修复一个路由切换导致的状态丢失问题，调整状态管理的持久化范围，补充路由级状态恢复的单测用例，单测已纳入 CI 持续回归。
+    status: confirmed
+    created_at: 2026-11-11 18:00:00
+    confirmed_at: 2026-11-11 18:30:00
+
+  - report_id: DR_emp003_20261112
+    date: 2026-11-12
+    fragments: [F_emp003_20261112]
+    derived_experiences: []
+    pushed_public_refs: [crawl:cnblogs_first_screen]
+    contains_sensitive: false
+    summary: 截图记录优化前后 Lighthouse 分数对比（性能 62→91），确认各项性能指标达标；比对公开首屏优化资料补充建议。
+    status: confirmed
+    created_at: 2026-11-12 18:00:00
+    confirmed_at: 2026-11-12 18:30:00
+
+  - report_id: DR_emp003_20261113
+    date: 2026-11-13
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 整理前端工程化规范初稿，涵盖构建、缓存、依赖管理与代码规范四部分，已发团队征求意见，下周定稿，定稿计划已明确下周完成。
+    status: confirmed
+    created_at: 2026-11-13 18:00:00
+    confirmed_at: 2026-11-13 18:30:00
+
+  - report_id: DR_emp003_20261116
+    date: 2026-11-16
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 评估微前端在大促流量下的稳定性，补充子应用的资源预加载策略与降级兜底方案，输出下周压测计划，压测计划已明确下周执行。
+    todo: [完成微前端大促压测计划]
+    status: confirmed
+    created_at: 2026-11-16 18:00:00
+    confirmed_at: 2026-11-16 18:30:00
+
+  - report_id: DR_emp003_20261117
+    date: 2026-11-17
+    fragments: [F_emp003_20261117]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 输出前端构建规范文档并在团队内推广，统一依赖管理与缓存约定，已纳入新同事 onboarding 培训材料。
+    status: confirmed
+    created_at: 2026-11-17 18:00:00
+    confirmed_at: 2026-11-17 18:30:00
+
+  - report_id: DR_emp003_20261118
+    date: 2026-11-18
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 排查净值查询页的一个数据刷新延迟问题，定位到轮询间隔配置不合理，已调整并观察刷新及时性与服务端负载。
+    status: confirmed
+    created_at: 2026-11-18 18:00:00
+    confirmed_at: 2026-11-18 18:30:00
+
+  - report_id: DR_emp003_20261119
+    date: 2026-11-19
+    fragments: [F_emp003_20261119]
+    derived_experiences: []
+    pushed_public_refs: [crawl:cnblogs_micro_frontend]
+    contains_sensitive: false
+    summary: 复盘微前端拆分一个月的收益与遗留问题，识别样式隔离与子应用通信两处改进点；比对公开微前端资料补充方案。
+    status: confirmed
+    created_at: 2026-11-19 18:00:00
+    confirmed_at: 2026-11-19 18:30:00
+
+  - report_id: DR_emp003_20261120
+    date: 2026-11-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 协助测试搭建前端自动化冒烟用例，覆盖客户服务核心链路（登录、查询、下单），已接入 CI 每日定时运行。
+    status: confirmed
+    created_at: 2026-11-20 18:00:00
+    confirmed_at: 2026-11-20 18:30:00
+
+  - report_id: DR_emp003_20261123
+    date: 2026-11-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 参加月度架构评审，汇报前端工程化与性能优化的进展、量化收益与下阶段计划，评审通过无阻塞项，评审结论已同步前端团队执行。
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp003_20261124
+    date: 2026-11-24
+    fragments: [F_emp003_20261124]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 汇总本月性能指标变化（首屏、可交互时间、错误率），识别下阶段优化方向，形成前端性能月报素材供评审，月报素材已提交评审会议。
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp003_20261125
+    date: 2026-11-25
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 跟进信息披露页改版的上线节奏，协调灰度发布比例与回滚预案，确认本周五低峰时段上线，准备观测看板，观测看板已准备好供上线使用。
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp003_20261126
+    date: 2026-11-26
+    fragments: [F_emp003_20261126]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 检查发现「懒加载优化」经验距今较久未验证（last_verified 已超 180 天），标记需重新确认有效性，避免误导后续检索。
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp003_20261127
+    date: 2026-11-27
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 月度收尾，整理下月前端优化计划，优先推进微前端通信规范落地与性能基线复测，已同步团队确认排期，下月计划已同步团队确认排期。
+    todo: [启动微前端通信规范落地]
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00

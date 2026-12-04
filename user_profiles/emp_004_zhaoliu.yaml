@@ -1,0 +1,21 @@
+user_id: emp_004
+nickname: 赵六
+domain: it
+role: 运维中级
+active: true
+expert_topics:
+  - 日志规范
+representative_track_record:
+  topic: 日志规范
+  resolve_rate: 0.80
+  resolved: 4
+  unresolved: 1
+  authority_level: L2
+  note: 该条 A 类经验 origin 指向本人 B 类私密经历（含手机号，确定性 PII），用于脱敏审核与 origin_id 仅本人可见演示
+total_resolved: 4
+total_unresolved: 1
+avg_resolve_rate: 0.80
+influence_score: 0.50
+avatar_description: 一位负责可观测性与运维规范的运维工程师，关注日志治理与脱敏合规
+has_private_origin: true
+generated_at: "2026-11-30T00:00:00+08:00"

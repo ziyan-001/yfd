@@ -1,0 +1,21 @@
+user_id: emp_008
+nickname: 郑十一
+domain: investment
+role: 量化工程师
+active: true
+expert_topics:
+  - 回测数据清洗
+representative_track_record:
+  topic: 回测数据清洗
+  resolve_rate: 0.83
+  resolved: 5
+  unresolved: 1
+  authority_level: L2
+  note: 选股策略等投研机密靠 authority 可见范围（本条 L2）与提炼脱敏控制，不在采集时打 contains_sensitive；origin 可正常溯源
+total_resolved: 5
+total_unresolved: 1
+avg_resolve_rate: 0.83
+influence_score: 0.52
+avatar_description: 一位专注量化数据工程的工程师，擅长回测数据清洗与数据质量治理
+has_private_origin: false
+generated_at: "2026-11-30T00:00:00+08:00"

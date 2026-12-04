@@ -1,0 +1,25 @@
+# 黄三（emp_011）经历骨架 —— 前端监控与体验治理 proj_011
+user_id: emp_011
+name: 黄三
+project_id: proj_011
+
+a_class_links:
+  - { knowledge_id: A_emp011_001, topic: 前端监控, contributed_date: 2026-11-23, authority: L1, resolved: 7, unresolved: 2 }
+  - { knowledge_id: A_emp011_002, topic: 组件库治理, contributed_date: 2026-11-23, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp011_003, topic: 构建提速, contributed_date: 2026-11-24, authority: L2, resolved: 4, unresolved: 2 }
+  - { knowledge_id: A_emp011_004, topic: 懒加载优化, contributed_date: 2026-11-25, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp011_005, topic: 首屏性能, contributed_date: 2026-11-26, authority: L2, resolved: 2, unresolved: 2 }
+  - { knowledge_id: A_emp011_006, topic: 单元测试, contributed_date: 2026-11-27, authority: L3, resolved: 0, unresolved: 0 }
+
+weeks:
+  - week: 2026-W48
+    phase: 前端监控体系与组件库治理
+    fragments:
+      - { fragment_id: F_emp011_20261123_1, date: 2026-11-23, type: text, topic: 前端监控, experience_type: decision, summary: 确定监控埋点协议：页面性能、接口失败、JS 异常与白屏四类分开上报，采样率按环境区分, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp011_20261123_2, date: 2026-11-23, type: text, topic: 前端监控, experience_type: result, summary: 监控 SDK 上线后接入十二个业务页，白屏与接口失败可按版本与用户分群归因，平均定位时间从小时级降到十分钟, contains_sensitive: false, derived_experience: A_emp011_001, pushed_public: true }
+      - { fragment_id: F_emp011_20261123_3, date: 2026-11-23, type: text, topic: 组件库治理, experience_type: result, summary: 组件库收敛重复实现，统一表单与弹窗组件，补齐可访问性与暗色主题，包体积减少约两成, contains_sensitive: false, derived_experience: A_emp011_002, pushed_public: false }
+      - { fragment_id: F_emp011_20261124, date: 2026-11-24, type: text, topic: 构建提速, experience_type: result, summary: 构建启用依赖预构建与持久化缓存，拆分第三方包，冷启动从八分钟降到三分钟内, contains_sensitive: false, derived_experience: A_emp011_003, pushed_public: true }
+      - { fragment_id: F_emp011_20261125, date: 2026-11-25, type: text, topic: 懒加载优化, experience_type: result, summary: 路由级懒加载加图片视口加载，首页首包体积下降三成，弱网下可交互时间明显提前, contains_sensitive: false, derived_experience: A_emp011_004, pushed_public: false }
+      - { fragment_id: F_emp011_20261126, date: 2026-11-26, type: text, topic: 首屏性能, experience_type: result, summary: 首屏关键资源预加载并内联关键样式，FCP 从两点八秒降到一点九秒，LCP 同步改善, contains_sensitive: false, derived_experience: A_emp011_005, pushed_public: false }
+      - { fragment_id: F_emp011_20261127_1, date: 2026-11-27, type: text, topic: 单元测试, experience_type: result, summary: 为监控 SDK 与核心工具函数补单元测试，覆盖上报重试与采样分支，CI 门禁通过率稳定, contains_sensitive: false, derived_experience: A_emp011_006, pushed_public: false }
+      - { fragment_id: F_emp011_20261127_2, date: 2026-11-27, type: text, topic: 前端监控, experience_type: reflection, summary: 复盘监控告警噪音：需按业务线配置分级阈值，否则低频异常会淹没真实故障, contains_sensitive: false, derived_experience: null, pushed_public: false }

@@ -1,0 +1,25 @@
+# 林二（emp_010）经历骨架 —— 支付对账平台 proj_010
+user_id: emp_010
+name: 林二
+project_id: proj_010
+
+a_class_links:
+  - { knowledge_id: A_emp010_001, topic: 服务注册与发现, contributed_date: 2026-11-23, authority: L2, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp010_002, topic: 配置中心, contributed_date: 2026-11-23, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp010_003, topic: 限流降级, contributed_date: 2026-11-24, authority: L2, resolved: 2, unresolved: 2 }
+  - { knowledge_id: A_emp010_004, topic: 熔断, contributed_date: 2026-11-24, authority: L3, resolved: 0, unresolved: 0 }
+  - { knowledge_id: A_emp010_005, topic: 灰度发布与回滚, contributed_date: 2026-11-25, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp010_006, topic: 链路压测与容量评估, contributed_date: 2026-11-26, authority: L2, resolved: 4, unresolved: 1 }
+
+weeks:
+  - week: 2026-W48
+    phase: 支付服务治理与配置化
+    fragments:
+      - { fragment_id: F_emp010_20261123_1, date: 2026-11-23, type: text, topic: 服务注册与发现, experience_type: decision, summary: 对比 Nacos 与 Consul 的健康检查与摘流机制，确定注册中心选型并明确实例下线等待窗口, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp010_20261123_2, date: 2026-11-23, type: text, topic: 服务注册与发现, experience_type: result, summary: 支付服务接入注册中心后，实例滚动下线先摘流再停机，灰度期间未再出现调用方连接旧实例的超时告警, contains_sensitive: false, derived_experience: A_emp010_001, pushed_public: true }
+      - { fragment_id: F_emp010_20261123_3, date: 2026-11-23, type: text, topic: 配置中心, experience_type: result, summary: 支付超时与重试参数迁到配置中心，按环境与商户分级配置，变更留审计记录并支持一键回滚, contains_sensitive: false, derived_experience: A_emp010_002, pushed_public: false }
+      - { fragment_id: F_emp010_20261124_1, date: 2026-11-24, type: text, topic: 限流降级, experience_type: result, summary: 对账查询接口按租户维度限流，超阈值排队转异步，峰值下核心支付接口未受影响, contains_sensitive: false, derived_experience: A_emp010_003, pushed_public: false }
+      - { fragment_id: F_emp010_20261124_2, date: 2026-11-24, type: text, topic: 熔断, experience_type: decision, summary: 评估下游渠道故障的熔断阈值，暂定慢调用比例与错误率双指标，待在灰度环境验证, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp010_20261124_3, date: 2026-11-24, type: text, topic: 熔断, experience_type: result, summary: 渠道熔断规则灰度上线，半开探测按百分之五流量放行，连续三个窗口成功率超过九成才恢复, contains_sensitive: false, derived_experience: A_emp010_004, pushed_public: false }
+      - { fragment_id: F_emp010_20261125, date: 2026-11-25, type: text, topic: 灰度发布与回滚, experience_type: result, summary: 支付版本按商户白名单灰度，观察失败率与回调延迟，异常时五分钟内完成流量切回, contains_sensitive: false, derived_experience: A_emp010_005, pushed_public: false }
+      - { fragment_id: F_emp010_20261126, date: 2026-11-26, type: text, topic: 链路压测与容量评估, experience_type: result, summary: 完成支付链路一点五倍峰值压测，定位数据库连接池与下游渠道超时两处瓶颈并调整容量水位, contains_sensitive: false, derived_experience: A_emp010_006, pushed_public: false }

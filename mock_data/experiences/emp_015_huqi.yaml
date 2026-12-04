@@ -1,0 +1,25 @@
+# 胡七（emp_015）经历骨架 —— 多因子组合与实盘风控 proj_013
+user_id: emp_015
+name: 胡七
+project_id: proj_013
+
+a_class_links:
+  - { knowledge_id: A_emp015_001, topic: 过拟合防范, contributed_date: 2026-11-23, authority: L1, resolved: 7, unresolved: 2 }
+  - { knowledge_id: A_emp015_002, topic: 组合优化, contributed_date: 2026-11-23, authority: L2, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp015_003, topic: 因子有效性检验, contributed_date: 2026-11-24, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp015_004, topic: 回测框架选型, contributed_date: 2026-11-25, authority: L2, resolved: 4, unresolved: 2 }
+  - { knowledge_id: A_emp015_005, topic: 交易成本分析, contributed_date: 2026-11-26, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp015_006, topic: 风控止损, contributed_date: 2026-11-27, authority: L3, resolved: 0, unresolved: 0 }
+
+weeks:
+  - week: 2026-W48
+    phase: 因子检验与组合构建
+    fragments:
+      - { fragment_id: F_emp015_20261123_1, date: 2026-11-23, type: text, topic: 过拟合防范, experience_type: decision, summary: 规定因子入库前必须通过样本外检验、滚动窗口稳定性与多重检验校正三道门槛, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp015_20261123_2, date: 2026-11-23, type: text, topic: 过拟合防范, experience_type: result, summary: 按三道门槛筛掉两个高夏普但样本外衰减严重的因子，组合换手与回撤同步下降, contains_sensitive: false, derived_experience: A_emp015_001, pushed_public: true }
+      - { fragment_id: F_emp015_20261123_3, date: 2026-11-23, type: text, topic: 组合优化, experience_type: result, summary: 组合优化加入行业与个股权重约束，用风险平价替代纯收益最大化，波动率下降约两成, contains_sensitive: false, derived_experience: A_emp015_002, pushed_public: false }
+      - { fragment_id: F_emp015_20261124, date: 2026-11-24, type: text, topic: 因子有效性检验, experience_type: result, summary: 对候选因子做分层回测与 IC 衰减分析，剔除单调性差与衰减过快的因子，保留四个稳定因子, contains_sensitive: false, derived_experience: A_emp015_003, pushed_public: false }
+      - { fragment_id: F_emp015_20261125, date: 2026-11-25, type: text, topic: 回测框架选型, experience_type: result, summary: 对比两套回测框架的数据口径与撮合假设，选定支持逐笔撮合与自定义成本的一套作为主框架, contains_sensitive: false, derived_experience: A_emp015_004, pushed_public: false }
+      - { fragment_id: F_emp015_20261126, date: 2026-11-26, type: text, topic: 交易成本分析, experience_type: result, summary: 回测引入佣金、印花税与滑点模型，按成交额分档估计冲击成本，策略净收益更接近实盘, contains_sensitive: false, derived_experience: A_emp015_005, pushed_public: true }
+      - { fragment_id: F_emp015_20261127_1, date: 2026-11-27, type: text, topic: 风控止损, experience_type: result, summary: 回测加入组合级回撤止损与单票止损，明确触发阈值与冷却期，极端行情下最大回撤收窄, contains_sensitive: false, derived_experience: A_emp015_006, pushed_public: false }
+      - { fragment_id: F_emp015_20261127_2, date: 2026-11-27, type: text, topic: 过拟合防范, experience_type: reflection, summary: 复盘因子研究：参数搜索空间越大越要预留独立验证集，否则夏普只是噪音拟合, contains_sensitive: false, derived_experience: null, pushed_public: false }

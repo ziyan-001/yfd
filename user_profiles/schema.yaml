@@ -1,0 +1,80 @@
+# 贡献者画像字段契约
+# 依据：质量溯源与状态机方案 §4.3、信号进化与冲突处理方案、完整流程设计 §3.5.1
+# 用途：冷启动阶段为 8 名模拟员工预置贡献者画像，供演示直接读取；统计值与冷启动数据方案 §3.2 的 mock 员工表严格对齐。
+
+# ── 字段定义 ──────────────────────────────────────────────
+fields:
+  user_id:
+    type: string
+    required: true
+    desc: 内部唯一标识（emp_001 … emp_008），不对外展示。
+  nickname:
+    type: string
+    required: true
+    desc: 昵称，仅系统内部与本人可见；对外展示一律使用 avatar_description，不暴露昵称。
+  domain:
+    type: string
+    required: true
+    enum: [it, investment]
+    desc: 所属域。用户贡献的域由账号所属部门决定，不由 AI 判定。
+  role:
+    type: string
+    required: true
+    desc: 角色方向（如后端资深、量化研究员），来自 mock 身份表。
+  active:
+    type: boolean
+    required: true
+    desc: 在职状态。离职员工的历史贡献仍可检索，原作者不阻断知识演进。
+  expert_topics:
+    type: list[string]
+    required: true
+    desc: 擅长 Topic 列表，由该员工全部 A 类公开贡献的 Topic 分布统计得出；无公开贡献时为空列表。
+  representative_track_record:
+    type: object
+    required: true
+    desc: 代表性战绩，取该员工解决率最高且验证量充分的 A 类经验。
+    fields:
+      topic: { type: string, desc: 经验所属 Topic }
+      resolve_rate: { type: number, desc: 解决率，0–1 之间 }
+      resolved: { type: integer, desc: 累计已解决次数 }
+      unresolved: { type: integer, desc: 累计未解决次数 }
+      authority_level: { type: string, desc: 该条经验的权威等级 L0–L4 }
+      note: { type: string, desc: 无公开贡献时填「暂无公开战绩」 }
+  total_resolved:
+    type: integer
+    required: true
+    desc: 累计已解决数，聚合该员工全部 A 类贡献的 resolved。
+  total_unresolved:
+    type: integer
+    required: true
+    desc: 累计未解决数，聚合该员工全部 A 类贡献的 unresolved。
+  avg_resolve_rate:
+    type: number
+    required: true
+    desc: 平均解决率，= total_resolved / (total_resolved + total_unresolved)，分母为 0 时取 0。
+  influence_score:
+    type: number
+    required: true
+    desc: 影响力得分（0–1），用于贡献者画像展示与新经验冷启动加成；基于真实验证数据，本期为演示硬编码，与统计值正相关。
+  avatar_description:
+    type: string
+    required: true
+    desc: 对外脱敏展示句，对应公开层 contributor_avatar 字段。
+  generated_at:
+    type: string
+    required: true
+    desc: 画像统计截止时间（ISO 8601），画像为预计算静态字段，非实时生成。
+
+# ── 脱敏约束（强制）────────────────────────────────────────
+desensitization_rules:
+  - avatar_description 不得出现真实姓名、昵称、工号。
+  - avatar_description 不得出现具体工作年限数字（如「3 年」「5 年经验」）。
+  - 画像各字段不得出现项目名、内部代号、具体时间、可定位到个人的信息。
+  - 画像不涉及职级、人口学属性；质量仅由知识本身的真实表现决定。
+
+# ── 与 mock 贡献数据的一致性规则 ──────────────────────────
+consistency_rules:
+  - total_resolved / total_unresolved 必须等于该员工全部 A 类贡献 resolved / unresolved 之和，与冷启动数据方案 §3.2 硬编码统计值一致。
+  - representative_track_record 必须取自该员工 A 类贡献中真实存在的条目，不得虚构。
+  - expert_topics 必须是该员工 A 类贡献 Topic 的子集，不得出现其未贡献过的 Topic。
+  - B 类私密经历不计入画像公开统计，但 origin 链关系（A→B）在画像中以 has_private_origin 标记，便于溯源演示。

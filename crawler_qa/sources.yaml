@@ -1,0 +1,205 @@
+# 问答型语料采集配置
+# 采集结果保存在 ./raw/<source_name>/ 下，每条记录为一张 QA 卡片
+
+global:
+  request_interval: 1.2        # 相邻请求最小间隔（秒）
+  timeout: 25                  # 单次请求超时（秒）
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+  accept_language: "zh-CN,zh;q=0.9,en;q=0.8"
+  min_question_chars: 10       # 问题正文最短字符数，低于则丢弃
+  min_answer_chars: 80         # 答案正文最短字符数，低于则丢弃
+  max_answer_chars: 8000       # 答案正文上限，超出截断
+
+# Stack Exchange 官方 API
+# 无 key 时每日配额 300 次
+# filter 取值：
+#   none   整站即目标域，全站按投票数拉取，不做筛选（量化站）
+#   soft   全站拉取后用软标签加权打分筛选（Stack Overflow）
+# 软标签不是硬门槛：命中若干标签按权重累加，超过阈值即收录，长尾标签组合同样能被捞到
+stackexchange:
+  enabled: true
+  min_question_score: 3        # 问题最低投票数
+  min_answer_score: 5          # 答案最低投票数（被采纳的答案不受此限制）
+  soft_filter:
+    threshold: 0.35            # 软标签得分阈值，由 --dry-run 的分数分布校准
+    seed_tags:                 # 仅用于自动扩展标签池，不作为硬性过滤条件
+      - redis
+      - caching
+      - rate-limiting
+      - idempotency
+      - message-queue
+      - distributed-lock
+      - vector-database
+      - retrieval-augmented-generation
+      - high-availability
+      - microservices
+      - distributed-systems
+      - system-design
+      - fault-tolerance
+      - load-balancing
+    exclude_tags:              # 通用语言、框架与工具标签，只反映技术栈不反映业务域
+      - python
+      - java
+      - javascript
+      - typescript
+      - node.js
+      - c#
+      - c++
+      - php
+      - ruby
+      - go
+      - rust
+      - swift
+      - kotlin
+      - scala
+      - html
+      - css
+      - html5
+      - sql
+      - json
+      - xml
+      - regex
+      - oop
+      - arrays
+      - string
+      - git
+      - docker
+      - docker-compose
+      - linux
+      - bash
+      - shell
+      - powershell
+      - windows
+      - macos
+      - ssh
+      - pandas
+      - numpy
+      - dataframe
+      - react
+      - angular
+      - angularjs
+      - vue.js
+      - bootstrap
+      - jquery
+      - ajax
+      - http
+      - https
+      - rest
+      - api
+      - web-services
+      - android
+      - ios
+      - postgresql
+      - mysql
+      - mongodb
+      - sqlite
+      - npm
+      - maven
+      - gradle
+      - amazon-web-services
+      - apache
+      - performance
+      - architecture
+      - security
+      - database
+      - orm
+      - forms
+      - function
+      - exception
+      - operators
+      - version-control
+      - datetime
+      - casting
+      - clone
+      - floating-point
+      - measure
+      - optimization
+      - memory
+      - best-practices
+      - coding-style
+      - testing
+      - unit-testing
+      - debugging
+      - design-patterns
+      - web
+      - asp.net
+      - spring-boot
+      - spring
+      - ruby-on-rails
+      - rails
+      - django
+      - flask
+      - laravel
+      - celery
+      - .net
+      - hibernate
+      - entity-framework
+  sites:
+    - site: stackoverflow
+      lang: en
+      filter: title            # 按概念词做标题精确匹配，不依赖标签
+      title_queries:
+        - idempotent
+        - rate limit
+        - circuit breaker
+        - distributed lock
+        - cache stampede
+        - cache invalidation
+        - failover
+        - message queue
+        - backpressure
+        - consistent hashing
+      title_page_size: 40      # 每个概念词取前 N 条高票问题
+    - site: quant
+      lang: en
+      filter: none             # 整站即量化域，全站拉取
+      pages: 10
+    - site: dba
+      lang: en
+      filter: none             # 整站即数据库域（MySQL/Oracle/PG/SQL Server），全站拉取高票问答
+      pages: 10
+    - site: serverfault
+      lang: en
+      filter: none             # 整站即系统/网络/运维域，全站拉取高票问答
+      pages: 10
+
+# 中文技术问答站
+# 只保留含合格答案的问题；每个列表入口抓取前 pages 页
+# list_urls 不含 {page} 占位符时只抓取一次（用于服务端不提供分页的站点）
+cn_sites:
+  enabled: true
+  sites:
+    - name: cnblogs_qa
+      title: 博客园博问
+      base_url: https://q.cnblogs.com
+      pages: 30
+      list_urls:
+        - "https://q.cnblogs.com/list/solved?page={page}"
+      item_pattern: "^/q/\\d+$"
+    - name: aliyun_ask
+      title: 阿里云开发者社区问答
+      base_url: https://developer.aliyun.com
+      pages: 1
+      list_urls:
+        - "https://developer.aliyun.com/ask/hottestQuestionsWithProduct"
+        - "https://developer.aliyun.com/ask/latestQuestions"
+      item_pattern: "^/ask/\\d+$"
+
+# Discourse 开源论坛
+# 仅采集列表中标记为已解决、且详情中存在被采纳回复的主题
+discourse_sites:
+  enabled: true
+  request_interval: 1.5
+  sites:
+    - name: gitlab_forum
+      source_name: discourse:gitlab
+      base_url: https://forum.gitlab.com
+      pages: 8
+      max_topics: 80
+      license: "GitLab Forum 用户原创，版权归原作者所有"
+    - name: grafana_community
+      source_name: discourse:grafana
+      base_url: https://community.grafana.com
+      pages: 8
+      max_topics: 80
+      license: "Grafana Community 用户原创，版权归原作者所有"

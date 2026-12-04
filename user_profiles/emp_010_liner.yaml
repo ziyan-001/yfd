@@ -1,0 +1,26 @@
+user_id: emp_010
+nickname: 林二
+domain: it
+role: 后端开发
+active: true
+expert_topics:
+  - 服务注册与发现
+  - 配置中心
+  - 限流降级
+  - 熔断
+  - 灰度发布与回滚
+  - 链路压测与容量评估
+representative_track_record:
+  topic: 服务注册与发现
+  resolve_rate: 0.75
+  resolved: 6
+  unresolved: 2
+  authority_level: L2
+  note: 注册中心选型强调健康检查与摘流时序，避免实例抖动引发雪崩
+total_resolved: 22
+total_unresolved: 9
+avg_resolve_rate: 0.70
+influence_score: 0.70
+avatar_description: 一位关注服务治理与配置化的后端工程师，擅长注册发现、配置中心与限流降级
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

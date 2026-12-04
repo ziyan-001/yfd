@@ -1,0 +1,26 @@
+user_id: emp_013
+nickname: 马五
+domain: it
+role: 运维资深
+active: true
+expert_topics:
+  - 容器化部署
+  - K8s排障
+  - 告警治理
+  - 权限最小化
+  - 密钥管理
+  - 审计留痕
+representative_track_record:
+  topic: 容器化部署
+  resolve_rate: 0.80
+  resolved: 8
+  unresolved: 2
+  authority_level: L1
+  note: 镜像瘦身 + 健康探针 + 滚动发布窗口，形成可复制的上线基线
+total_resolved: 30
+total_unresolved: 7
+avg_resolve_rate: 0.81
+influence_score: 0.82
+avatar_description: 一位负责云原生平台与安全基线的运维负责人，擅长容器化、K8s 排障与告警治理
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

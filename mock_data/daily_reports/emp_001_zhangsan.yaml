@@ -1,0 +1,514 @@
+# 张三（emp_001）日报 —— 覆盖全部在职工作日
+# 规则：report_id = DR_<user_id>_<yyyymmdd>；日期落在 employment 范围内且非周末；
+#       fragments 引用同日碎片；derived_experiences 为当日产出的 A 类；pushed_public_refs 为当日推送的公开卡片。
+# 弧线：连贯但不刻板，混合开发、灰度、排障、评审与阶段收尾。每条 summary 50-150 字。
+
+user_id: emp_001
+name: 张三
+employment: { start_date: 2026-10-19, end_date: 2026-12-03, workdays: 34 }
+
+daily_reports:
+  - report_id: DR_emp001_20261019
+    date: 2026-10-19
+    fragments: [F_emp001_20261019, F_emp001_20261019_2]
+    derived_experiences: []
+    pushed_public_refs: [crawl:meituan_fault_tolerant]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：对交易系统 v2 下单与撤单链路做容错调研，对比 Sentinel 与 Hystrix 的集成成本、恢复时延与控制台能力。
+      **关键动作与结果**：结合估值核算时段的高并发特征，初步倾向 Sentinel；整理选型对比表，并补充故障注入、恢复时延、控制台运维与现有链路兼容性四项评分维度。
+      **风险与下一步**：补充故障注入验证，确认阈值与交易时段波动的匹配度，形成选型评审材料。
+    todo: [输出容错选型评分表并组织评审]
+    status: confirmed
+    created_at: 2026-10-19 18:00:00
+    confirmed_at: 2026-10-19 18:30:00
+
+  - report_id: DR_emp001_20261020
+    date: 2026-10-20
+    fragments: [F_emp001_20261020]
+    derived_experiences: [A_emp001_001]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：Sentinel 在交易系统 v2 灰度上线。
+      **关键动作与结果**：观察仪表盘熔断触发次数与自动恢复时延，核心链路在峰值下保持可用；截图记录触发与恢复指标并归档。
+      **风险与下一步**：继续观察误触发情况，准备阈值回调预案与回归用例。
+    status: confirmed
+    created_at: 2026-10-20 18:00:00
+    confirmed_at: 2026-10-20 18:30:00
+
+  - report_id: DR_emp001_20261021
+    date: 2026-10-21
+    fragments: [F_emp001_20261021, F_emp001_20261021_2]
+    derived_experiences: []
+    pushed_public_refs: [crawl:meituan_fault_tolerant]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘熔断灰度首周表现。
+      **关键动作与结果**：记录两起误触发与一次恢复偏慢的案例，反思阈值设定需结合交易时段波动；建立触发次数、恢复时延、错误率与峰值时段分布的观察基线。
+      **风险与下一步**：细化分时段阈值，补充误触发回归用例。
+    todo: [按基线补齐熔断监控看板]
+    status: confirmed
+    created_at: 2026-10-21 18:00:00
+    confirmed_at: 2026-10-21 18:30:00
+
+  - report_id: DR_emp001_20261022
+    date: 2026-10-22
+    fragments: [F_emp001_20261022_1, F_emp001_20261022_2]
+    derived_experiences: [A_emp001_006]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：完成订单重复提交治理方案评审。
+      **关键动作与结果**：确定幂等键与状态机校验方案；幂等改造上线后重复下单拦截生效，整理防重参数与灰度结论并归档。
+      **风险与下一步**：历史订单回放的幂等键兼容性仍需观察，补充异常分支测试。
+    todo: [跟进幂等键在历史订单回放中的兼容性，补充异常分支测试]
+    status: confirmed
+    created_at: 2026-10-22 18:00:00
+    confirmed_at: 2026-10-22 18:30:00
+
+  - report_id: DR_emp001_20261023
+    date: 2026-10-23
+    fragments: [F_emp001_20261023, F_emp001_20261023_2]
+    derived_experiences: [A_emp001_009]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：排查交易系统 v2 数据库连接池耗尽告警。
+      **关键动作与结果**：定位到某条异常路径未释放连接，临时扩容后恢复；同时梳理交易链路慢查询，定位三处缺失索引与一处深分页，补充索引后平均耗时下降约四成。
+      **风险与下一步**：根因修复排到下周，先补充回归用例与连接数监控阈值。
+    todo: [复核深分页改写并补充慢查询回归用例]
+    status: confirmed
+    created_at: 2026-10-23 18:00:00
+    confirmed_at: 2026-10-23 18:30:00
+
+  - report_id: DR_emp001_20261026
+    date: 2026-10-26
+    fragments: [F_emp001_20261026, F_emp001_20261026_2]
+    derived_experiences: [A_emp001_002, A_emp001_010]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：连接池参数调优与压测验证。
+      **关键动作与结果**：调整最大连接数与超时参数后压测通过；完成下单与撤单链路一点五倍峰值压测，定位两处瓶颈并调整线程池与连接池参数，形成容量基线。
+      **风险与下一步**：观察一周峰值使用率，确认无新增连接泄漏。
+    todo: [归档压测报告与容量基线]
+    status: confirmed
+    created_at: 2026-10-26 18:00:00
+    confirmed_at: 2026-10-26 18:30:00
+
+  - report_id: DR_emp001_20261027
+    date: 2026-10-27
+    fragments: [F_emp001_20261027]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_cache]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：缓存穿透治理方案设计与评审。
+      **关键动作与结果**：评估布隆过滤器与空值缓存两种思路，决定对热点查询键采用布隆过滤器；方案上传评审。
+      **风险与下一步**：评估误判率与冷启动预热策略，补充长尾键监控。
+    status: confirmed
+    created_at: 2026-10-27 18:00:00
+    confirmed_at: 2026-10-27 18:30:00
+
+  - report_id: DR_emp001_20261028
+    date: 2026-10-28
+    fragments: [F_emp001_20261028]
+    derived_experiences: [A_emp001_003]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：布隆过滤器上线与效果验证。
+      **关键动作与结果**：热点键的穿透请求量较上线前下降约七成，验证通过；整理参数配置与误判率评估结论，归档到项目文档。
+      **风险与下一步**：继续观察长尾键误判与冷启动表现。
+    status: confirmed
+    created_at: 2026-10-28 18:00:00
+    confirmed_at: 2026-10-28 18:30:00
+
+  - report_id: DR_emp001_20261029
+    date: 2026-10-29
+    fragments: [F_emp001_20261029_1, F_emp001_20261029_2]
+    derived_experiences: [A_emp001_007]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：交易峰值消息积压治理。
+      **关键动作与结果**：确定消息队列削峰与死信补偿方案；削峰上线后峰值积压明显下降，整理队列容量与补偿经验，并同步本周容错改造变更记录。
+      **风险与下一步**：观察削峰后消息端到端时延，补充死信补偿的告警阈值。
+    todo: [观察削峰后消息端到端时延，补充死信补偿的告警阈值]
+    status: confirmed
+    created_at: 2026-10-29 18:00:00
+    confirmed_at: 2026-10-29 18:30:00
+
+  - report_id: DR_emp001_20261030
+    date: 2026-10-30
+    fragments: [F_emp001_20261030, F_emp001_20261030_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：连接池问题复盘与排查清单整理。
+      **关键动作与结果**：沉淀一份可复用的排查清单，覆盖泄漏定位、参数评估、压测验证与上线观测四个环节；把清单落到监控告警，新增连接使用率、等待时长与泄漏检测三项指标。
+      **风险与下一步**：把清单同步给值班同学，纳入下一次故障演练。
+    todo: [观察三项连接池指标一周]
+    status: confirmed
+    created_at: 2026-10-30 18:00:00
+    confirmed_at: 2026-10-30 18:30:00
+
+  - report_id: DR_emp001_20261102
+    date: 2026-11-02
+    fragments: [F_emp001_20261102]
+    derived_experiences: [A_emp001_004]
+    pushed_public_refs: [crawl:aliyun_rate_limit]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：限流降级规则上线与观测。
+      **关键动作与结果**：非核心接口规则上线，截图记录限流命中分布；确认高峰期未误伤正常请求，规则配置归档到项目文档。
+      **风险与下一步**：继续观察交易高峰误伤情况，按命中分布微调阈值。
+    status: confirmed
+    created_at: 2026-11-02 18:00:00
+    confirmed_at: 2026-11-02 18:30:00
+
+  - report_id: DR_emp001_20261103
+    date: 2026-11-03
+    fragments: [F_emp001_20261103, F_emp001_20261103_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：分库分表方案评估与选型。
+      **关键动作与结果**：结合下单与查询的读写比，决定按用户维度分片，完成分片键选择与扩容节奏的选型文档；复盘跨用户批量查询需走异步汇总的边界。
+      **风险与下一步**：评审低峰迁移窗口、双写一致性校验与回滚预案。
+    todo: [补充跨用户批量查询异步汇总方案]
+    status: confirmed
+    created_at: 2026-11-03 18:00:00
+    confirmed_at: 2026-11-03 18:30:00
+
+  - report_id: DR_emp001_20261104
+    date: 2026-11-04
+    fragments: [F_emp001_20261104]
+    derived_experiences: [A_emp001_005]
+    pushed_public_refs: [crawl:aliyun_sharding]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：分库分表方案评审。
+      **关键动作与结果**：评审通过，明确低峰迁移窗口、双写一致性校验与回滚预案，排定下月灰度节奏，评审纪要归档。
+      **风险与下一步**：准备迁移演练与数据校验脚本，提前验证回滚链路。
+    status: confirmed
+    created_at: 2026-11-04 18:00:00
+    confirmed_at: 2026-11-04 18:30:00
+
+  - report_id: DR_emp001_20261105
+    date: 2026-11-05
+    fragments: [F_emp001_20261105_1, F_emp001_20261105_2]
+    derived_experiences: [A_emp001_008]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：灰度发布与一键回滚预案、演练。
+      **关键动作与结果**：明确观察指标与止损阈值；完成灰度回滚演练，核心链路在五分钟内恢复，整理发布经验并同步监控与回滚材料。
+      **风险与下一步**：补充灰度观察指标基线，完善回滚操作手册。
+    todo: [补充灰度观察指标基线并完善回滚操作手册]
+    status: confirmed
+    created_at: 2026-11-05 18:00:00
+    confirmed_at: 2026-11-05 18:30:00
+
+  - report_id: DR_emp001_20261106
+    date: 2026-11-06
+    fragments: [F_emp001_20261106, F_emp001_20261106_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：分库分表迁移前的窗口与切换顺序确认。
+      **关键动作与结果**：确定低峰迁移窗口、双写切换顺序与回滚触发条件；迁移前置检查完成，分片规则与数据量分布核对无误，双写校验脚本在小流量环境跑通。
+      **风险与下一步**：迁移演练中的同步延迟与差异修复仍需验证，下周安排首轮演练。
+    todo: [准备首轮迁移演练与差异修复预案]
+    status: confirmed
+    created_at: 2026-11-06 18:00:00
+    confirmed_at: 2026-11-06 18:30:00
+
+  - report_id: DR_emp001_20261109
+    date: 2026-11-09
+    fragments: [F_emp001_20261109, F_emp001_20261109_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：分库分表迁移脚本与回滚方案设计。
+      **关键动作与结果**：按用户分片设计分批迁移脚本，迁移期间保留旧库读路径；明确回滚步骤与数据核对项，输出迁移操作手册初稿。
+      **风险与下一步**：跨用户批量查询与二级索引需单独处理，补充分批粒度与补偿方案。
+    todo: [补充跨用户批量查询与二级索引的迁移处理]
+    status: confirmed
+    created_at: 2026-11-09 18:00:00
+    confirmed_at: 2026-11-09 18:30:00
+
+  - report_id: DR_emp001_20261110
+    date: 2026-11-10
+    fragments: [F_emp001_20261110, F_emp001_20261110_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：双写一致性校验工具上线。
+      **关键动作与结果**：按主键抽样比对旧库与新库，差异记录可追溯到具体分片；发现少量跨分片事务导致的短时不一致，补充重试与补偿队列。
+      **风险与下一步**：观察补偿队列积压与重复补偿情况，完善差异修复的幂等保护。
+    todo: [观察补偿队列积压并完善差异修复幂等]
+    status: confirmed
+    created_at: 2026-11-10 18:00:00
+    confirmed_at: 2026-11-10 18:30:00
+
+  - report_id: DR_emp001_20261111
+    date: 2026-11-11
+    fragments: [F_emp001_20261111]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：低峰迁移演练与同步延迟观察。
+      **关键动作与结果**：在低峰窗口执行分批迁移演练，观察旧库到新库的同步延迟与峰值写入时延，记录分片热点与慢分片。
+      **风险与下一步**：热点分片可能放大同步延迟，准备拆分热点键与限速迁移策略。
+    todo: [评估热点分片拆分与限速迁移策略]
+    status: confirmed
+    created_at: 2026-11-11 18:00:00
+    confirmed_at: 2026-11-11 18:30:00
+
+  - report_id: DR_emp001_20261112
+    date: 2026-11-12
+    fragments: [F_emp001_20261112, F_emp001_20261112_2]
+    derived_experiences: [A_emp001_011]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：首轮全量迁移演练验收。
+      **关键动作与结果**：全量迁移演练通过，抽样差异率低于千分之一，回滚链路可在十分钟内完成；补齐行数、主键范围、二级索引与业务抽样四类核对清单。
+      **风险与下一步**：正式迁移前再跑一轮演练，确认差异修复与回滚步骤可复现。
+    todo: [正式迁移前复核差异修复与回滚步骤]
+    status: confirmed
+    created_at: 2026-11-12 18:00:00
+    confirmed_at: 2026-11-12 18:30:00
+
+  - report_id: DR_emp001_20261113
+    date: 2026-11-13
+    fragments: [F_emp001_20261113]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：迁移后监控与告警建设。
+      **关键动作与结果**：上线同步延迟、差异行数与分片负载三类监控，配置阈值告警与值班通知；整理迁移期间的操作记录。
+      **风险与下一步**：告警阈值需结合业务峰值校准，避免误报淹没关键通知。
+    todo: [按业务峰值校准迁移监控告警阈值]
+    status: confirmed
+    created_at: 2026-11-13 18:00:00
+    confirmed_at: 2026-11-13 18:30:00
+
+  - report_id: DR_emp001_20261116
+    date: 2026-11-16
+    fragments: [F_emp001_20261116]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：分批灰度策略制定。
+      **关键动作与结果**：确定按流量比例分五批放量的灰度策略，每批观察错误率、恢复时延与核心接口成功率，明确放量与暂停条件。
+      **风险与下一步**：观察窗口与放量节奏需结合交易时段调整，补充灰度期间的回归用例。
+    todo: [补充灰度期间的核心链路回归用例]
+    status: confirmed
+    created_at: 2026-11-16 18:00:00
+    confirmed_at: 2026-11-16 18:30:00
+
+  - report_id: DR_emp001_20261117
+    date: 2026-11-17
+    fragments: [F_emp001_20261117, F_emp001_20261117_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：自动回滚阈值与止损预案。
+      **关键动作与结果**：设定错误率与时延的自动回滚阈值，越界自动触发回滚；复盘阈值误报风险，增加连续窗口观测避免瞬时抖动触发。
+      **风险与下一步**：阈值需在演练中校准，补充回滚后的流量恢复与状态核对步骤。
+    todo: [在演练中校准自动回滚阈值]
+    status: confirmed
+    created_at: 2026-11-17 18:00:00
+    confirmed_at: 2026-11-17 18:30:00
+
+  - report_id: DR_emp001_20261118
+    date: 2026-11-18
+    fragments: [F_emp001_20261118]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：熔断与限流联动的故障注入演练。
+      **关键动作与结果**：注入异常实例与流量突增场景，验证熔断触发、实例摘除与流量转移；记录联动过程中的恢复时延与误触发情况。
+      **风险与下一步**：联动策略在极端峰值下的表现仍需观察，补充降级与限流的优先级说明。
+    todo: [补充熔断与限流联动优先级说明]
+    status: confirmed
+    created_at: 2026-11-18 18:00:00
+    confirmed_at: 2026-11-18 18:30:00
+
+  - report_id: DR_emp001_20261119
+    date: 2026-11-19
+    fragments: [F_emp001_20261119]
+    derived_experiences: [A_emp001_012]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：分批灰度与自动回滚演练验收。
+      **关键动作与结果**：按五批放量完成演练，自动回滚在阈值越界时正确触发，核心链路在五分钟内恢复，观测指标无越界。
+      **风险与下一步**：演练环境与生产仍有差异，正式放量前补充生产灰度观察清单。
+    todo: [补充生产灰度观察清单]
+    status: confirmed
+    created_at: 2026-11-19 18:00:00
+    confirmed_at: 2026-11-19 18:30:00
+
+  - report_id: DR_emp001_20261120
+    date: 2026-11-20
+    fragments: [F_emp001_20261120]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：容错演练复盘与值班手册补充。
+      **关键动作与结果**：复盘熔断、限流与回滚演练过程，补充值班手册中的回滚操作步骤与升级路径，明确各角色职责。
+      **风险与下一步**：值班同学对自动回滚的处置流程仍需熟悉，安排一次桌面推演。
+    todo: [组织自动回滚处置的桌面推演]
+    status: confirmed
+    created_at: 2026-11-20 18:00:00
+    confirmed_at: 2026-11-20 18:30:00
+
+  - report_id: DR_emp001_20261123
+    date: 2026-11-23
+    fragments: [F_emp001_20261123]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：交易峰值时段降级预案梳理。
+      **关键动作与结果**：梳理峰值时段的非核心接口，确定降级顺序、恢复条件与用户提示口径，形成降级预案清单。
+      **风险与下一步**：降级对业务指标的影响需评估，补充降级期间的监控看板。
+    todo: [评估降级对业务指标的影响并补充监控看板]
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp001_20261124
+    date: 2026-11-24
+    fragments: [F_emp001_20261124]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：热点接口隔离与线程池拆分。
+      **关键动作与结果**：按业务域拆分线程池并隔离热点接口，避免单接口耗尽影响下单主链路；完成参数基线与压测验证。
+      **风险与下一步**：线程池拆分后需观察整体资源占用，补充容量水位告警。
+    todo: [观察线程池拆分后的资源占用]
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp001_20261125
+    date: 2026-11-25
+    fragments: [F_emp001_20261125, F_emp001_20261125_2]
+    derived_experiences: [A_emp001_013]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：限流与降级联动上线。
+      **关键动作与结果**：限流与降级联动规则上线，热点接口隔离生效，峰值下核心链路保持稳定；补充降级开关演练，手动降级与自动恢复均按预期执行。
+      **风险与下一步**：继续观察峰值时段的误伤情况，按命中分布微调阈值。
+    todo: [按峰值命中分布微调限流阈值]
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp001_20261126
+    date: 2026-11-26
+    fragments: [F_emp001_20261126]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：峰值压测复盘与容量评估。
+      **关键动作与结果**：完成峰值压测复盘，核心接口容量余量约三成，定位两处线程池等待偏高；更新容量基线与扩容建议。
+      **风险与下一步**：线程池等待偏高的根因待确认，补充排队时长与任务分布的观测。
+    todo: [排查线程池等待偏高的根因]
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp001_20261127
+    date: 2026-11-27
+    fragments: [F_emp001_20261127]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：值班演练与告警降噪。
+      **关键动作与结果**：完成值班演练，合并重复告警并保留关键阈值通知；梳理告警分级与升级路径，减少无效打扰。
+      **风险与下一步**：告警降噪后需确认关键故障不被漏报，补充一次漏报演练。
+    todo: [补充告警漏报演练]
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00
+
+  - report_id: DR_emp001_20261130
+    date: 2026-11-30
+    fragments: [F_emp001_20261130]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：迁移后慢查询梳理与治理方案。
+      **关键动作与结果**：梳理迁移后的慢查询，决定改写深分页并对高频过滤字段补组合索引；明确治理优先级与验证口径。
+      **风险与下一步**：组合索引可能影响写入性能，补充写入压测与索引评审。
+    todo: [评估组合索引对写入性能的影响]
+    status: confirmed
+    created_at: 2026-11-30 18:00:00
+    confirmed_at: 2026-11-30 18:30:00
+
+  - report_id: DR_emp001_20261201
+    date: 2026-12-01
+    fragments: [F_emp001_20261201, F_emp001_20261201_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：深分页改写与组合索引上线。
+      **关键动作与结果**：深分页改写上线，列表查询平均耗时下降约四成；补组合索引后扫描行数明显下降，回滚脚本与执行计划归档。
+      **风险与下一步**：观察高峰期列表查询耗时与写入延迟，补充慢查询周报。
+    todo: [观察高峰期查询耗时与写入延迟]
+    status: confirmed
+    created_at: 2026-12-01 18:00:00
+    confirmed_at: 2026-12-01 18:30:00
+
+  - report_id: DR_emp001_20261202
+    date: 2026-12-02
+    fragments: [F_emp001_20261202]
+    derived_experiences: [A_emp001_014]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：慢查询治理复盘与规范沉淀。
+      **关键动作与结果**：复盘深分页与索引治理过程，形成索引评审规范与慢查询周报机制；明确新增查询的上线前检查项。
+      **风险与下一步**：规范落地需要评审配合，补充评审清单与责任分工。
+    todo: [补充索引评审清单与责任分工]
+    status: confirmed
+    created_at: 2026-12-02 18:00:00
+    confirmed_at: 2026-12-02 18:30:00
+
+  - report_id: DR_emp001_20261203
+    date: 2026-12-03
+    fragments: [F_emp001_20261203, F_emp001_20261203_2]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：交易系统 v2 高可用改造阶段总结。
+      **关键动作与结果**：梳理容错、迁移、灰度与降级改造的完成清单与遗留观察项，整理阶段结论与容量基线，作为后续迭代输入。
+      **风险与下一步**：遗留观察项需排期跟踪，补充后续迭代的优先级与责任人。
+    todo: [排期跟踪遗留观察项]
+    status: confirmed
+    created_at: 2026-12-03 18:00:00
+    confirmed_at: 2026-12-03 18:30:00

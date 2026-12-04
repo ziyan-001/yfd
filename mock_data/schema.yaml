@@ -1,0 +1,87 @@
+# Mock 数据契约（冷启动种子数据）
+# 依据：项目整体简述.md、数据模型与字段定义.md
+# 用途：为 8 名模拟员工预置项目、B 类经历碎片（按周划分）、日报与 A 类经验的关联，
+#       支撑冷启动首日即可演示：日报生成、周报/月报聚合、B→A 提炼溯源、相关推送、域隔离、脱敏。
+# 原则：结构化骨架全部硬编码（统计值、时间、关联、敏感标记可控）；自然语言正文后续由 LLM 生成并固化。
+
+# ── 全局时间锚点 ──────────────────────────────────────────
+period:
+  start_date: 2026-10-19    # 周一
+  end_date: 2026-11-27      # 周五
+  total_workdays: 30        # 跳过双休，共 30 个工作日 / 6 周
+  weeks:
+    - { week: 2026-W43, start: 2026-10-19, end: 2026-10-23, workdays: 5 }
+    - { week: 2026-W44, start: 2026-10-26, end: 2026-10-30, workdays: 5 }
+    - { week: 2026-W45, start: 2026-11-02, end: 2026-11-06, workdays: 5 }
+    - { week: 2026-W46, start: 2026-11-09, end: 2026-11-13, workdays: 5 }
+    - { week: 2026-W47, start: 2026-11-16, end: 2026-11-20, workdays: 5 }
+    - { week: 2026-W48, start: 2026-11-23, end: 2026-11-27, workdays: 5 }
+
+# ── 部门 → 域 映射配置 ────────────────────────────────────
+department_domain_map:
+  后端技术部: it
+  前端技术部: it
+  运维部: it
+  量化研究部: investment
+  量化交易部: investment
+  量化工程部: investment
+
+# ── 实体字段定义 ──────────────────────────────────────────
+entities:
+
+  employee:           # 对齐 数据模型与字段定义.md 第三章
+    fields: [user_id, name, department, domain, role_direction, avatar, stats, created_at]
+    stats_fields: [total_contributions, avg_solved_rate, best_record]
+
+  project:
+    fields: [project_id, name, owner_id, domain, role, start_date, end_date, description, sensitivity_notes]
+
+  experience_fragment:   # B 类碎片，日报的输入；按周组织在 experiences/*.yaml
+    fields:
+      - fragment_id
+      - user_id
+      - week              # 所属周，如 2026-W43
+      - date              # 捕获日期（工作日）
+      - project_id        # 关联项目
+      - type              # text / image / screenshot / file
+      - topic             # 主题，与该员工 A 类擅长 Topic 呼应
+      - summary           # 碎片简述（骨架占位，正文后续 LLM 生成）
+      - experience_type   # decision / pitfall / result / reflection
+      - contains_sensitive   # bool，是否含确定性 PII（手机号、身份证、邮箱、真实姓名等）；项目名/选股策略不在采集时标记
+      - derived_experience   # knowledge_id 或 null，该碎片提炼出的 A 类
+      - pushed_public        # bool，是否触发相关公开经验推送
+
+  daily_report:         # B 类基本存储单元；冷启动已作为种子文件预置在 daily_reports/*.yaml（覆盖全部在职工作日），运行期新日报由当日碎片日末汇总生成
+    derived_from: fragments of same user_id + date
+    triggers: [提炼检测 → derived_experiences, 相关推送 → pushed_public_refs]
+    fields:
+      - report_id
+      - user_id
+      - date
+      - fragments
+      - summary
+      - derived_experiences
+      - pushed_public_refs
+      - contains_sensitive   # bool，是否含确定性 PII，由当日碎片纯继承（任一碎片为 true 即 true，无碎片为 false）；true 表示标注为私密；项目名/选股策略对外公开时脱敏
+      - todo
+      - status
+      - created_at
+      - confirmed_at
+
+  knowledge_a:          # A 类经验卡片，对齐 数据模型与字段定义.md 第二章
+    # 新建默认 status=published（一刀切发布，无人工质量审核）
+    fields: [knowledge_id, question, solution, key_points, applicable_scene, domain, topic,
+             visibility, source_type, contributor_id, contributed_date, origin_report_id, meta]
+    note: 本目录只记录 A 类与日报/碎片的关联键（contributor_id + contributed_date + origin_report_id），
+          卡片正文与 meta 治理字段见 质量溯源与状态机方案。
+
+# ── 一致性规则 ────────────────────────────────────────────
+consistency_rules:
+  - 员工 stats.total_contributions 等于该员工 derived_experience 非空的碎片数（即 A 类总数）。
+  - 员工 stats.avg_solved_rate 与 user_profiles 中画像统计一致，来自 A 类 meta.quality 聚合。
+  - A 类的 contributed_date 必须落在贡献人的工作日范围内；origin_report_id 指向当日日报。
+  - contains_sensitive=true 的碎片，其提炼出的 A 类在 personal 升 team 时必须触发脱敏确认。
+  - 日报 contains_sensitive 由其 fragments 纯继承：任一引用碎片 contains_sensitive=true 即为 true，无碎片（空白天）为 false，不另作判定。
+  - contains_sensitive 仅标记确定性 PII（手机号、身份证、邮箱、真实姓名等可规则识别者）；项目名、内部代号、选股策略等不在此字段标记——前者对外公开时脱敏，后者靠 authority 可见范围控制。
+  - 张三维持续在职至 2026-12-03，日报与碎片覆盖其全部工作日（10-19 至 12-03，共 34 天）；其余员工按各自 employment 区间。
+  - 钱七工作 5 天、无 A 类贡献，stats.total_contributions=0。

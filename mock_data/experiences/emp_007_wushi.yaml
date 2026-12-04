@@ -1,0 +1,53 @@
+# 吴十（emp_007）经历骨架 —— 按周划分
+# 工作日：2026-10-19 ~ 2026-11-27（W43-W48，共 30 天）。
+# 项目：proj_007 实盘策略框架落地
+
+user_id: emp_007
+name: 吴十
+project_id: proj_007
+
+a_class_links:
+  - { knowledge_id: A_emp007_001, topic: 择时策略框架, contributed_date: 2026-10-22, authority: L2, status: disputed, resolved: 4, unresolved: 5 }
+  - { knowledge_id: A_emp007_002, topic: 仓位管理, contributed_date: 2026-10-29, authority: L2, resolved: 3, unresolved: 1 }
+
+conflicts:
+  - { knowledge_id: A_emp007_001, topic: 择时策略框架, conflicts_with: A_emp006_001, note: 吴十的择时框架与周九研究结论冲突，disputed 降权并列 }
+
+weeks:
+  - week: 2026-W43
+    phase: 择时策略框架选型
+    fragments:
+      - { fragment_id: F_emp007_20261019, date: 2026-10-19, type: text, topic: 择时策略框架, experience_type: decision, summary: 从实盘角度评估择时框架，关注执行成本与滑点, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp007_20261022, date: 2026-10-22, type: text, topic: 择时策略框架, experience_type: result, summary: 实盘验证择时信号，效果不及预期，记录为 disputed, contains_sensitive: false, derived_experience: A_emp007_001, pushed_public: false }
+      - { fragment_id: F_emp007_20261023, date: 2026-10-23, type: text, topic: 择时策略框架, experience_type: reflection, summary: 反思择时框架在实盘与回测间的差异, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W44
+    phase: 仓位管理策略
+    fragments:
+      - { fragment_id: F_emp007_20261027, date: 2026-10-27, type: text, topic: 仓位管理, experience_type: decision, summary: 设计基于波动率的动态仓位管理方案, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp007_20261029, date: 2026-10-29, type: text, topic: 仓位管理, experience_type: result, summary: 仓位管理上线后回撤收敛，提炼经验, contains_sensitive: false, derived_experience: A_emp007_002, pushed_public: false }
+      - { fragment_id: F_emp007_20261030, date: 2026-10-30, type: screenshot, topic: 仓位管理, experience_type: result, summary: 截图记录仓位调整前后的净值曲线对比, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W45
+    phase: 执行成本优化
+    fragments:
+      - { fragment_id: F_emp007_20261103, date: 2026-11-03, type: text, topic: 择时策略框架, experience_type: pitfall, summary: 排查择时信号频繁触发导致的交易成本过高问题, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp007_20261105, date: 2026-11-05, type: text, topic: 仓位管理, experience_type: reflection, summary: 反思极端行情下仓位管理的失效场景, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W46
+    phase: 策略监控看板
+    fragments:
+      - { fragment_id: F_emp007_20261110, date: 2026-11-10, type: screenshot, topic: 仓位管理, experience_type: result, summary: 搭建策略实时监控看板，截图记录运行状态, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp007_20261112, date: 2026-11-12, type: text, topic: 择时策略框架, experience_type: reflection, summary: 复盘择时框架一个月表现，考虑是否弃用, contains_sensitive: false, derived_experience: null, pushed_public: true }
+
+  - week: 2026-W47
+    phase: 多策略组合
+    fragments:
+      - { fragment_id: F_emp007_20261117, date: 2026-11-17, type: text, topic: 仓位管理, experience_type: decision, summary: 设计多策略组合的仓位分配方案, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp007_20261119, date: 2026-11-19, type: text, topic: 择时策略框架, experience_type: reflection, summary: 对比研究团队与交易团队对择时的不同结论, contains_sensitive: false, derived_experience: null, pushed_public: true }
+
+  - week: 2026-W48
+    phase: 月度交易复盘
+    fragments:
+      - { fragment_id: F_emp007_20261124, date: 2026-11-24, type: text, topic: 仓位管理, experience_type: reflection, summary: 复盘本月仓位管理对收益与回撤的贡献, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp007_20261126, date: 2026-11-26, type: text, topic: 择时策略框架, experience_type: reflection, summary: 整理择时框架的争议点，待与研究团队仲裁, contains_sensitive: false, derived_experience: null, pushed_public: true }

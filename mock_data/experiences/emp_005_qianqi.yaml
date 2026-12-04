@@ -1,0 +1,20 @@
+# 钱七（emp_005）经历骨架 —— 按周划分
+# 工作日：2026-11-23 ~ 2026-11-27（W48，仅 5 天），新人入职第一周。
+# 项目：proj_005 新人上手与环境搭建
+# 无 A 类贡献；2 条提问演示域隔离检索（一条后端能搜到、一条误问前端搜不到）。
+
+user_id: emp_005
+name: 钱七
+project_id: proj_005
+
+a_class_links: []   # 新人无 A 类贡献
+
+weeks:
+  - week: 2026-W48          # 11-23 ~ 11-27，入职第一周
+    phase: 环境搭建与代码熟悉
+    fragments:
+      - { fragment_id: F_emp005_20261123, date: 2026-11-23, type: text, topic: 环境搭建, experience_type: pitfall, summary: 入职第一天配置开发环境，遇依赖版本冲突，排查后解决, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp005_20261124, date: 2026-11-24, type: text, topic: 后端, experience_type: reflection, summary: 提问：后端服务本地启动报端口占用如何处理（后端域，可搜到相关经验）, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp005_20261125, date: 2026-11-25, type: screenshot, topic: 环境搭建, experience_type: result, summary: 截图记录本地环境跑通的首个接口响应, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp005_20261126, date: 2026-11-26, type: text, topic: 前端, experience_type: reflection, summary: 误问：前端构建报错如何排查（本人属后端域，前端域内容搜不到，演示域隔离）, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp005_20261127, date: 2026-11-27, type: text, topic: 环境搭建, experience_type: reflection, summary: 第一周总结：熟悉代码库结构，记录待学习的技术清单, contains_sensitive: false, derived_experience: null, pushed_public: false }

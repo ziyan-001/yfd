@@ -1,0 +1,25 @@
+# 马五（emp_013）经历骨架 —— 云原生基础设施与安全 proj_012
+user_id: emp_013
+name: 马五
+project_id: proj_012
+
+a_class_links:
+  - { knowledge_id: A_emp013_001, topic: 容器化部署, contributed_date: 2026-11-23, authority: L1, resolved: 8, unresolved: 2 }
+  - { knowledge_id: A_emp013_002, topic: K8s排障, contributed_date: 2026-11-23, authority: L2, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp013_003, topic: 告警治理, contributed_date: 2026-11-24, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp013_004, topic: 权限最小化, contributed_date: 2026-11-25, authority: L2, resolved: 4, unresolved: 1 }
+  - { knowledge_id: A_emp013_005, topic: 密钥管理, contributed_date: 2026-11-26, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp013_006, topic: 审计留痕, contributed_date: 2026-11-27, authority: L3, resolved: 0, unresolved: 0 }
+
+weeks:
+  - week: 2026-W48
+    phase: 容器化上线基线与安全加固
+    fragments:
+      - { fragment_id: F_emp013_20261123_1, date: 2026-11-23, type: text, topic: 容器化部署, experience_type: decision, summary: 确定镜像基线：统一基础镜像、非 root 用户运行、固定时区与健康探针，禁止本地构建产物直发, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp013_20261123_2, date: 2026-11-23, type: text, topic: 容器化部署, experience_type: result, summary: 十一个服务按基线重新打镜像，镜像体积平均缩小四成，滚动发布期间就绪探针未再误判, contains_sensitive: false, derived_experience: A_emp013_001, pushed_public: true }
+      - { fragment_id: F_emp013_20261123_3, date: 2026-11-23, type: text, topic: K8s排障, experience_type: result, summary: 排查 Pod 频繁重启：定位到内存 limit 过小与启动探针超时，调整后重启次数归零, contains_sensitive: false, derived_experience: A_emp013_002, pushed_public: false }
+      - { fragment_id: F_emp013_20261124, date: 2026-11-24, type: text, topic: 告警治理, experience_type: result, summary: 合并重复告警并按服务分级，告警量下降六成，P1 告警全部带排障手册链接, contains_sensitive: false, derived_experience: A_emp013_003, pushed_public: true }
+      - { fragment_id: F_emp013_20261125, date: 2026-11-25, type: text, topic: 权限最小化, experience_type: result, summary: 按角色收敛集群权限，删除默认高权限绑定，发布账号仅保留命名空间级操作权限, contains_sensitive: false, derived_experience: A_emp013_004, pushed_public: false }
+      - { fragment_id: F_emp013_20261126, date: 2026-11-26, type: text, topic: 密钥管理, experience_type: result, summary: 把明文密钥迁到密钥管理服务，工作负载按需注入并支持轮换，配置库中不再出现明文凭证, contains_sensitive: false, derived_experience: A_emp013_005, pushed_public: false }
+      - { fragment_id: F_emp013_20261127_1, date: 2026-11-27, type: text, topic: 审计留痕, experience_type: result, summary: 开启集群审计日志并集中存储，保留发布、权限变更与密钥读取三类关键事件, contains_sensitive: false, derived_experience: A_emp013_006, pushed_public: false }
+      - { fragment_id: F_emp013_20261127_2, date: 2026-11-27, type: text, topic: 权限最小化, experience_type: reflection, summary: 复盘权限治理：最小化不是一次配置，需要把权限申请与回收纳入入职离职流程, contains_sensitive: false, derived_experience: null, pushed_public: false }

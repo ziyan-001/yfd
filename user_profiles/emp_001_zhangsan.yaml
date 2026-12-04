@@ -1,0 +1,30 @@
+user_id: emp_001
+nickname: 张三
+domain: it
+role: 后端资深
+active: true
+expert_topics:
+  - 熔断
+  - 连接池
+  - 缓存穿透
+  - 分库分表
+  - 限流降级
+  - 幂等与防重
+  - 消息队列削峰
+  - 灰度发布与回滚
+  - 数据库慢查询治理
+  - 链路压测与容量评估
+representative_track_record:
+  topic: 熔断
+  resolve_rate: 0.80
+  resolved: 8
+  unresolved: 2
+  authority_level: L1
+  note: 推送 Sentinel 方案，同 Topic 下与李四的 Hystrix 方案形成冲突并列演示
+total_resolved: 71
+total_unresolved: 24
+avg_resolve_rate: 0.75
+influence_score: 0.84
+avatar_description: 一位深耕服务端高可用架构的后端工程师，擅长熔断、连接池、限流、幂等、消息队列与性能治理
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

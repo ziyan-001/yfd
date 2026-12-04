@@ -1,0 +1,55 @@
+# 周九（emp_006）经历骨架 —— 按周划分
+# 工作日：2026-10-19 ~ 2026-11-27（W43-W48，共 30 天）。
+# 项目：proj_006 量化研究平台选型
+
+user_id: emp_006
+name: 周九
+project_id: proj_006
+
+a_class_links:
+  - { knowledge_id: A_emp006_001, topic: 回测框架选型, contributed_date: 2026-10-21, authority: L1, resolved: 7, unresolved: 3 }
+  - { knowledge_id: A_emp006_002, topic: 因子有效性检验, contributed_date: 2026-10-29, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp006_003, topic: 策略过拟合防范, contributed_date: 2026-11-05, authority: L2, resolved: 4, unresolved: 2 }
+
+conflicts:
+  - { knowledge_id: A_emp006_001, topic: 择时策略框架, conflicts_with: A_emp007_001, note: 周九与吴十在策略框架选型上结论相悖，投资域内冲突并列 }
+
+weeks:
+  - week: 2026-W43
+    phase: 回测框架调研
+    fragments:
+      - { fragment_id: F_emp006_20261019, date: 2026-10-19, type: text, topic: 回测框架选型, experience_type: decision, summary: 对比主流回测框架，从表达能力与性能维度评估, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp006_20261021, date: 2026-10-21, type: file, topic: 回测框架选型, experience_type: result, summary: 输出回测框架选型报告，确定研究平台底座, contains_sensitive: false, derived_experience: A_emp006_001, pushed_public: false }
+      - { fragment_id: F_emp006_20261022, date: 2026-10-22, type: text, topic: 回测框架选型, experience_type: reflection, summary: 反思选型中对未来扩展性的考量, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W44
+    phase: 因子有效性检验方法
+    fragments:
+      - { fragment_id: F_emp006_20261027, date: 2026-10-27, type: text, topic: 因子有效性检验, experience_type: decision, summary: 设计因子有效性的统计检验流程，避免前视偏差, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp006_20261029, date: 2026-10-29, type: text, topic: 因子有效性检验, experience_type: result, summary: 检验流程跑通，提炼因子检验方法论, contains_sensitive: false, derived_experience: A_emp006_002, pushed_public: false }
+      - { fragment_id: F_emp006_20261030, date: 2026-10-30, type: text, topic: 因子有效性检验, experience_type: pitfall, summary: 踩坑：样本区间选择不当导致因子显著性虚高, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W45
+    phase: 策略过拟合防范
+    fragments:
+      - { fragment_id: F_emp006_20261103, date: 2026-11-03, type: text, topic: 策略过拟合防范, experience_type: decision, summary: 制定样本外验证与参数稳健性检验规范, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp006_20261105, date: 2026-11-05, type: text, topic: 策略过拟合防范, experience_type: result, summary: 用规范筛掉过拟合策略，提炼防范经验, contains_sensitive: false, derived_experience: A_emp006_003, pushed_public: false }
+      - { fragment_id: F_emp006_20261106, date: 2026-11-06, type: text, topic: 择时策略框架, experience_type: reflection, summary: 与交易团队讨论择时框架，记录研究视角与实盘视角的差异, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W46
+    phase: 研究流程规范化
+    fragments:
+      - { fragment_id: F_emp006_20261110, date: 2026-11-10, type: file, topic: 策略过拟合防范, experience_type: result, summary: 输出策略研究标准流程文档, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp006_20261112, date: 2026-11-12, type: text, topic: 因子有效性检验, experience_type: reflection, summary: 复盘因子库建设一个月的覆盖度与缺口, contains_sensitive: false, derived_experience: null, pushed_public: true }
+
+  - week: 2026-W47
+    phase: 因子库扩展
+    fragments:
+      - { fragment_id: F_emp006_20261117, date: 2026-11-17, type: text, topic: 因子有效性检验, experience_type: result, summary: 新增一批因子并完成有效性检验, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp006_20261119, date: 2026-11-19, type: text, topic: 回测框架选型, experience_type: reflection, summary: 评估回测框架在新因子上的性能表现, contains_sensitive: false, derived_experience: null, pushed_public: true }
+
+  - week: 2026-W48
+    phase: 月度研究复盘
+    fragments:
+      - { fragment_id: F_emp006_20261124, date: 2026-11-24, type: text, topic: 策略过拟合防范, experience_type: reflection, summary: 复盘本月策略筛选效果，识别检验规范的盲区, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp006_20261126, date: 2026-11-26, type: text, topic: 因子有效性检验, experience_type: reflection, summary: 整理下月因子研究计划与优先级, contains_sensitive: false, derived_experience: null, pushed_public: true }

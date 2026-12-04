@@ -1,0 +1,342 @@
+# 李四（emp_002）日报 —— 覆盖全部在职工作日（W43–W48，共 30 天）
+# 弧线：Hystrix 熔断 → 线程池隔离 → 服务降级 → Hystrix 替代方案迁移评估；
+#       与张三熔断结论相悖（10-21 反思记录）。每条 summary 50-150 字。
+
+user_id: emp_002
+name: 李四
+employment: { start_date: 2026-10-19, end_date: 2026-11-27, workdays: 30 }
+
+daily_reports:
+  - report_id: DR_emp002_20261019
+    date: 2026-10-19
+    fragments: [F_emp002_20261019]
+    derived_experiences: []
+    pushed_public_refs: [crawl:meituan_fault_tolerant]
+    contains_sensitive: false
+    summary: 订单服务接入 Hystrix 熔断，针对下游估值核算接口配置阈值，灰度发布后观察触发情况，确认高峰期能快速失败并自动恢复，配置基线已记录。
+    status: confirmed
+    created_at: 2026-10-19 18:00:00
+    confirmed_at: 2026-10-19 18:30:00
+
+  - report_id: DR_emp002_20261020
+    date: 2026-10-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 组内讨论熔断选型，同事倾向 Sentinel，订单服务侧已先按 Hystrix 接入验证，约定两周后对比实测效果再定统一方案。
+    todo: [两周后对比 Hystrix 与 Sentinel 实测效果]
+    status: confirmed
+    created_at: 2026-10-20 18:00:00
+    confirmed_at: 2026-10-20 18:30:00
+
+  - report_id: DR_emp002_20261021
+    date: 2026-10-21
+    fragments: [F_emp002_20261021]
+    derived_experiences: [A_emp002_001]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 灰度中发现 Hystrix 存在误触发（下游短暂抖动即熔断），记录反思：阈值需结合下游 SLA 与业务可接受延迟，不能照搬默认值；截图留存仪表盘。
+    status: confirmed
+    created_at: 2026-10-21 18:00:00
+    confirmed_at: 2026-10-21 18:30:00
+
+  - report_id: DR_emp002_20261022
+    date: 2026-10-22
+    fragments: [F_emp002_20261022]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 微调熔断阈值与恢复窗口后误触发减少，继续观察；检索到公开的熔断阈值调优资料，收藏待深入比对，计划下周完成实测对比验证。
+    status: confirmed
+    created_at: 2026-10-22 18:00:00
+    confirmed_at: 2026-10-22 18:30:00
+
+  - report_id: DR_emp002_20261023
+    date: 2026-10-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 修复一个订单状态回调的幂等缺陷，补充单测覆盖重复回调场景；参加 TA 登记过户系统的接口联调会，确认订单字段与过户流水对齐。
+    todo: [跟进 TA 联调遗留字段确认]
+    status: confirmed
+    created_at: 2026-10-23 18:00:00
+    confirmed_at: 2026-10-23 18:30:00
+
+  - report_id: DR_emp002_20261026
+    date: 2026-10-26
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 整理订单服务容错改造的阶段小结，与风控侧确认降级开关的触发边界，确保降级不影响合规校验与资金安全，同步更新项目 wiki。
+    status: confirmed
+    created_at: 2026-10-26 18:00:00
+    confirmed_at: 2026-10-26 18:30:00
+
+  - report_id: DR_emp002_20261027
+    date: 2026-10-27
+    fragments: [F_emp002_20261027]
+    derived_experiences: []
+    pushed_public_refs: [crawl:meituan_fault_tolerant]
+    contains_sensitive: false
+    summary: 为下单、撤单、查询等不同下游接口划分独立线程池，避免慢接口拖垮核心链路，输出隔离方案与容量评估表；同步比对公开的容错隔离实践。
+    status: confirmed
+    created_at: 2026-10-27 18:00:00
+    confirmed_at: 2026-10-27 18:30:00
+
+  - report_id: DR_emp002_20261028
+    date: 2026-10-28
+    fragments: [F_emp002_20261028]
+    derived_experiences: [A_emp002_002]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 线程池隔离上线后，高峰期请求堆积问题明显缓解，核心接口 P99 时延下降约三成，验证通过；观察仪表盘各池水位，截图留存。
+    status: confirmed
+    created_at: 2026-10-28 18:00:00
+    confirmed_at: 2026-10-28 18:30:00
+
+  - report_id: DR_emp002_20261029
+    date: 2026-10-29
+    fragments: [F_emp002_20261029]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 反思线程池参数设置，记录基于下游吞吐、超时与故障率的容量评估方法，避免凭经验拍脑袋配值，形成参数评审清单供团队复用。
+    status: confirmed
+    created_at: 2026-10-29 18:00:00
+    confirmed_at: 2026-10-29 18:30:00
+
+  - report_id: DR_emp002_20261030
+    date: 2026-10-30
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 处理订单服务一个偶发的消息重复消费问题，排查到消费端幂等键缺失，已修复上线并补充回归用例，观察两日无复发。
+    status: confirmed
+    created_at: 2026-10-30 18:00:00
+    confirmed_at: 2026-10-30 18:30:00
+
+  - report_id: DR_emp002_20261102
+    date: 2026-11-02
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 配合运维做订单服务的容量评估，结合大促预估流量梳理扩容预案与降级优先级，明确各接口在极端流量下的降级顺序。
+    status: confirmed
+    created_at: 2026-11-02 18:00:00
+    confirmed_at: 2026-11-02 18:30:00
+
+  - report_id: DR_emp002_20261103
+    date: 2026-11-03
+    fragments: [F_emp002_20261103]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_rate_limit]
+    contains_sensitive: false
+    summary: 设计非核心接口的降级开关与兜底返回，明确触发条件、恢复方式与告警联动；检索公开的限流降级资料补充方案细节，输出评审文档。
+    status: confirmed
+    created_at: 2026-11-03 18:00:00
+    confirmed_at: 2026-11-03 18:30:00
+
+  - report_id: DR_emp002_20261104
+    date: 2026-11-04
+    fragments: [F_emp002_20261104]
+    derived_experiences: [A_emp002_003]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 降级开关演练通过，核心链路在降级期间保持可用，记录演练中兜底返回的时延与正确性；整理演练结论与改进项。
+    status: confirmed
+    created_at: 2026-11-04 18:00:00
+    confirmed_at: 2026-11-04 18:30:00
+
+  - report_id: DR_emp002_20261105
+    date: 2026-11-05
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 跟进一个订单查询慢 SQL 的优化，联合 DBA 评估执行计划后添加复合索引，观察查询耗时由 800ms 降至 120ms 左右。
+    todo: [观察索引上线后查询耗时稳定性]
+    status: confirmed
+    created_at: 2026-11-05 18:00:00
+    confirmed_at: 2026-11-05 18:30:00
+
+  - report_id: DR_emp002_20261106
+    date: 2026-11-06
+    fragments: [F_emp002_20261106]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 整理订单服务容错治理阶段性结论：熔断、隔离、降级三层防护已跑通；同步张三的交接材料，注意到两者对熔断选型的结论存在差异，待后续评估。
+    status: confirmed
+    created_at: 2026-11-06 18:00:00
+    confirmed_at: 2026-11-06 18:30:00
+
+  - report_id: DR_emp002_20261109
+    date: 2026-11-09
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 参加监管报送相关的订单数据核对会，确认容错改造不影响报送链路的数据完整性与可追溯性，明确异常数据的补报流程。
+    status: confirmed
+    created_at: 2026-11-09 18:00:00
+    confirmed_at: 2026-11-09 18:30:00
+
+  - report_id: DR_emp002_20261110
+    date: 2026-11-10
+    fragments: [F_emp002_20261110]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_rate_limit]
+    contains_sensitive: false
+    summary: 排查降级开关误触发问题，定位到配置中心推送异常导致阈值被覆盖，已修复并增加配置变更的校验与审批环节，观察两日稳定。
+    status: confirmed
+    created_at: 2026-11-10 18:00:00
+    confirmed_at: 2026-11-10 18:30:00
+
+  - report_id: DR_emp002_20261111
+    date: 2026-11-11
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 跟进订单服务一个偶发接口超时问题，排查到下游依赖响应偏慢，已加超时控制并观察两日，确认无复发，已记录到故障复盘文档。
+    status: confirmed
+    created_at: 2026-11-11 18:00:00
+    confirmed_at: 2026-11-11 18:30:00
+
+  - report_id: DR_emp002_20261112
+    date: 2026-11-12
+    fragments: [F_emp002_20261112]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 截图记录线程池监控大盘的稳定运行状态，确认隔离后各池水位均匀、无持续打满，核心接口时延符合预期，归档到容错治理文档。
+    status: confirmed
+    created_at: 2026-11-12 18:00:00
+    confirmed_at: 2026-11-12 18:30:00
+
+  - report_id: DR_emp002_20261113
+    date: 2026-11-13
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 整理本周容错治理的变更记录与演练结论，输出给团队作为月度复盘素材，同步更新项目 wiki 的容错章节与遗留待办。
+    status: confirmed
+    created_at: 2026-11-13 18:00:00
+    confirmed_at: 2026-11-13 18:30:00
+
+  - report_id: DR_emp002_20261116
+    date: 2026-11-16
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 调研 Hystrix 替代方案，对比 Resilience4j 与 Sentinel 对现有 Spring 体系的改造成本、功能覆盖与社区活跃度，输出对比矩阵初稿。
+    status: confirmed
+    created_at: 2026-11-16 18:00:00
+    confirmed_at: 2026-11-16 18:30:00
+
+  - report_id: DR_emp002_20261117
+    date: 2026-11-17
+    fragments: [F_emp002_20261117]
+    derived_experiences: []
+    pushed_public_refs: [crawl:meituan_fault_tolerant]
+    contains_sensitive: false
+    summary: 输出 Hystrix 替代方案的迁移考量文档，列出与现有 Spring 体系的兼容性改造点、灰度风险与回滚预案；比对公开资料中的迁移经验。
+    status: confirmed
+    created_at: 2026-11-17 18:00:00
+    confirmed_at: 2026-11-17 18:30:00
+
+  - report_id: DR_emp002_20261118
+    date: 2026-11-18
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 协助新入职同事熟悉订单服务代码结构，重点讲解熔断与降级的接入位置及配置方式，解答本地环境搭建与联调账号问题。
+    status: confirmed
+    created_at: 2026-11-18 18:00:00
+    confirmed_at: 2026-11-18 18:30:00
+
+  - report_id: DR_emp002_20261119
+    date: 2026-11-19
+    fragments: [F_emp002_20261119]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 完成降级演练报告并归档到项目文档，记录演练中暴露的两个待改进项：告警延迟偏高与兜底返回文案准确性，已排入下周迭代。
+    status: confirmed
+    created_at: 2026-11-19 18:00:00
+    confirmed_at: 2026-11-19 18:30:00
+
+  - report_id: DR_emp002_20261120
+    date: 2026-11-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 整理订单服务容错治理的月度复盘素材，汇总熔断、隔离、降级三项改造的效果数据与遗留问题，供评审并形成下月优化建议。
+    status: confirmed
+    created_at: 2026-11-20 18:00:00
+    confirmed_at: 2026-11-20 18:30:00
+
+  - report_id: DR_emp002_20261123
+    date: 2026-11-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 参加月度架构评审，汇报订单服务容错治理一个月来的效果、遗留问题与下月 Hystrix 替代方案的试点计划，评审通过。
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp002_20261124
+    date: 2026-11-24
+    fragments: [F_emp002_20261124]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 复盘近一月容错治理效果，统计线程池隔离与降级策略的触发次数与收益，整理待改进项，形成下阶段优化清单与排期。
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp002_20261125
+    date: 2026-11-25
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 配合测试团队回归订单服务的核心链路（下单、撤单、查询），确认容错改造无功能回归，输出回归结论与遗留问题清单。
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp002_20261126
+    date: 2026-11-26
+    fragments: [F_emp002_20261126]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_rate_limit]
+    contains_sensitive: false
+    summary: 记录降级策略在大促预案中的角色与缺口，梳理需在大促前补齐的开关覆盖范围与兜底返回；比对公开限流降级资料完善预案。
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp002_20261127
+    date: 2026-11-27
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 月度收尾，整理下月容错治理计划，优先推进 Hystrix 替代方案的试点与降级开关覆盖范围的补全，同步给团队确认排期。
+    todo: [启动 Hystrix 替代方案试点]
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00

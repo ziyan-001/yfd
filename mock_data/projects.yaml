@@ -1,0 +1,139 @@
+# 8 名 mock 员工参与的虚构项目清单
+# 项目为虚构，不含公司真实项目；B 类私密碎片中可出现项目名（如"交易系统v2"）用于演示脱敏。
+
+projects:
+  - project_id: proj_001
+    name: 交易系统 v2 高可用改造
+    owner_id: emp_001        # 张三
+    domain: it
+    role: 后端架构负责人
+    start_date: 2026-10-19
+    end_date: 2026-12-03
+    members: [emp_002, emp_004]
+    description: 对核心交易链路做高可用改造，覆盖熔断、连接池、缓存、限流、幂等、消息队列削峰、分库分表灰度回滚与峰值降级；目标是峰值一点五倍流量下核心链路可用，并沉淀可复用的决策与回滚手册。
+    sensitivity_notes: B 类碎片含项目名"交易系统v2"，对应 A 类「连接池」origin→私密，演示脱敏与 origin 仅本人可见。
+
+  - project_id: proj_002
+    name: 订单服务容错治理
+    owner_id: emp_002        # 李四
+    domain: it
+    role: 后端开发
+    start_date: 2026-10-19
+    end_date: 2026-11-27
+    description: 订单服务接入熔断与线程池隔离，落地 Hystrix 方案并持续调优；重点观察误触发、恢复时延与降级演练，形成与 Sentinel 方案并列的对比样本。
+    sensitivity_notes: 与张三在「熔断」Topic 上结论相悖（推 Hystrix，张三推 Sentinel），形成冲突并列演示。
+
+  - project_id: proj_003
+    name: 前端工程化与性能优化
+    owner_id: emp_003        # 王五
+    domain: it
+    role: 前端负责人
+    start_date: 2026-10-19
+    end_date: 2026-11-27
+    description: 推进构建提速、微前端拆分与首屏性能治理；以构建耗时、首屏 FCP 与资源加载为基线，沉淀工程化规范与性能优化案例。
+    sensitivity_notes: 含一条预置 A 类「懒加载优化」last_verified 距今超 180 天，用于时效标灰演示（非本期产生）。
+
+  - project_id: proj_004
+    name: 日志体系治理
+    owner_id: emp_004        # 赵六
+    domain: it
+    role: 运维开发
+    start_date: 2026-10-19
+    end_date: 2026-11-27
+    description: 统一日志规范与采集链路，落地脱敏合规要求；覆盖日志分级、采集接入、敏感字段识别与审计留痕，降低排障成本与合规风险。
+    sensitivity_notes: B 类碎片含手机号（确定性 PII），对应 A 类「日志规范」origin→私密，演示脱敏审核。
+
+  - project_id: proj_005
+    name: 新人上手与环境搭建
+    owner_id: emp_005        # 钱七
+    domain: it
+    role: 后端实习生
+    start_date: 2026-11-23
+    end_date: 2026-11-27
+    description: 入职第一周熟悉开发环境、代码库与发布流程；通过真实提问演示后端可检索、跨域问题不可检索的边界，并完成第一个小型修复。
+    sensitivity_notes: 2 条提问中一条问后端（可搜到）、一条误问前端（搜不到），演示域隔离检索。
+
+  - project_id: proj_006
+    name: 量化研究平台选型
+    owner_id: emp_006        # 周九
+    domain: investment
+    role: 量化研究员
+    start_date: 2026-10-19
+    end_date: 2026-11-27
+    description: 调研回测框架与因子有效性检验方法，比较不同平台的性能、数据口径与扩展性；沉淀研究方法论与选型结论，支撑实盘策略落地。
+    sensitivity_notes: 与吴十在「择时策略框架」上结论相悖，形成投资域内冲突并列演示。
+
+  - project_id: proj_007
+    name: 实盘策略框架落地
+    owner_id: emp_007        # 吴十
+    domain: investment
+    role: 量化交易员
+    start_date: 2026-10-19
+    end_date: 2026-11-27
+    description: 将择时与仓位策略落地到实盘框架，持续迭代风控与回撤控制；重点记录仓位管理、过拟合防范与策略上线后的观察指标。
+    sensitivity_notes: 「择时策略框架」条目处于 disputed，解决率 45%。
+
+  - project_id: proj_008
+    name: 回测数据管线建设
+    owner_id: emp_008        # 郑十一
+    domain: investment
+    role: 量化工程师
+    start_date: 2026-10-19
+    end_date: 2026-11-27
+    description: 搭建回测数据清洗与质量校验管线；覆盖缺失值、异常值、复权与对齐规则，建立可重复的数据质量报告与异常告警。
+    sensitivity_notes: B 类碎片含选股策略相关敏感信息，对应 A 类「回测数据清洗」origin→私密，演示投资域脱敏溯源。
+
+  - project_id: proj_009
+    name: 支付链路稳定性治理
+    owner_id: emp_001        # 张三
+    domain: it
+    role: 后端架构负责人
+    start_date: 2026-11-02
+    end_date: 2026-12-03
+    members: [emp_002, emp_003]   # 李四、王五
+    description: 围绕支付下单、回调与对账链路做稳定性治理，覆盖超时重试、重复回调、对账差异定位与灰度发布；目标是降低支付失败率与人工对账成本。
+    sensitivity_notes: mock 演示项目：暂无独立碎片与 A 类，仅用于验证负责人多项目与成员可见性。
+
+  - project_id: proj_010
+    name: 支付对账平台
+    owner_id: emp_009        # 陈一
+    domain: it
+    role: 后端负责人
+    start_date: 2026-10-19
+    end_date: 2026-12-03
+    members: [emp_010]       # 林二
+    description: 建设支付与账务的日终对账平台，覆盖分布式事务最终一致、重复回调幂等、消息积压治理、死信重试与对账差异定位；目标是降低人工对账成本并缩短差异发现时长。
+    sensitivity_notes: mock 演示项目：围绕支付链路沉淀分布式事务与消息治理样本，不涉及真实商户数据。
+
+  - project_id: proj_011
+    name: 前端监控与体验治理
+    owner_id: emp_011        # 黄三
+    domain: it
+    role: 前端负责人
+    start_date: 2026-10-19
+    end_date: 2026-12-03
+    members: [emp_012]       # 徐四
+    description: 搭建前端监控与性能治理体系，覆盖埋点协议、白屏与异常归因、组件库收敛、构建提速、懒加载与首屏性能；以可归因、可门禁为目标沉淀前端工程规范。
+    sensitivity_notes: mock 演示项目：同主题不同结论样本（黄三偏监控体系、徐四偏构建性能），用于检索排序演示。
+
+  - project_id: proj_012
+    name: 云原生基础设施与安全
+    owner_id: emp_013        # 马五
+    domain: it
+    role: 运维负责人
+    start_date: 2026-10-19
+    end_date: 2026-12-03
+    members: [emp_014]       # 朱六
+    description: 容器化上线基线与集群安全加固，覆盖镜像基线、K8s 排障、告警治理、权限最小化、密钥管理与审计留痕；目标是把发布与运维动作标准化、可审计。
+    sensitivity_notes: mock 演示项目：安全类经验仅演示权限与密钥治理方法，不含真实集群配置。
+
+  - project_id: proj_013
+    name: 多因子组合与实盘风控
+    owner_id: emp_015        # 胡七
+    domain: investment
+    role: 量化研究员
+    start_date: 2026-10-19
+    end_date: 2026-12-03
+    members: [emp_016]       # 郭八
+    description: 多因子研究与实盘落地，覆盖过拟合防范、因子有效性检验、组合优化、交易成本分析与风控止损；以样本外稳定与成本可控为目标沉淀研究到交易的闭环方法。
+    sensitivity_notes: 「择时策略框架」与吴十结论相悖（波动率目标 vs 固定仓位阶梯），形成投资域冲突并列演示。

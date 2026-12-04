@@ -1,0 +1,20 @@
+user_id: emp_005
+nickname: 钱七
+domain: it
+role: 后端新人
+active: true
+expert_topics: []
+representative_track_record:
+  topic: ""
+  resolve_rate: 0.00
+  resolved: 0
+  unresolved: 0
+  authority_level: L3
+  note: 暂无公开战绩
+total_resolved: 0
+total_unresolved: 0
+avg_resolve_rate: 0.00
+influence_score: 0.40
+avatar_description: 一位正在积累服务端实践经验的后端新人
+has_private_origin: false
+generated_at: "2026-11-30T00:00:00+08:00"

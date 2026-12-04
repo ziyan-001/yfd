@@ -1,0 +1,26 @@
+user_id: emp_009
+nickname: 陈一
+domain: it
+role: 后端资深
+active: true
+expert_topics:
+  - 分布式事务
+  - 幂等与防重
+  - 消息积压治理
+  - 死信与重试
+  - 消息队列削峰
+  - 数据库慢查询治理
+representative_track_record:
+  topic: 分布式事务
+  resolve_rate: 0.78
+  resolved: 7
+  unresolved: 2
+  authority_level: L1
+  note: 支付与账务链路采用本地消息表 + 最终一致，强调可回查与幂等消费
+total_resolved: 31
+total_unresolved: 9
+avg_resolve_rate: 0.78
+influence_score: 0.79
+avatar_description: 一位负责支付与账务链路的资深后端，擅长分布式事务、幂等防重与对账差异定位
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

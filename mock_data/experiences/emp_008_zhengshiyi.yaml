@@ -1,0 +1,50 @@
+# 郑十一（emp_008）经历骨架 —— 按周划分
+# 工作日：2026-10-19 ~ 2026-11-27（W43-W48，共 30 天）。
+# 项目：proj_008 回测数据管线建设
+# 选股策略等投研机密靠 authority 可见范围与提炼脱敏控制，不在采集时打 contains_sensitive；本文件无 PII 碎片。
+
+user_id: emp_008
+name: 郑十一
+project_id: proj_008
+
+a_class_links:
+  - { knowledge_id: A_emp008_001, topic: 回测数据清洗, contributed_date: 2026-10-22, authority: L2, resolved: 5, unresolved: 1 }
+
+weeks:
+  - week: 2026-W43
+    phase: 回测数据清洗方案
+    fragments:
+      - { fragment_id: F_emp008_20261019, date: 2026-10-19, type: text, topic: 回测数据清洗, experience_type: decision, summary: 调研各数据源质量，制定清洗规则与异常值处理方案, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp008_20261021, date: 2026-10-21, type: screenshot, topic: 回测数据清洗, experience_type: pitfall, summary: 截图记录某选股策略的原始数据缺失情况, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp008_20261022, date: 2026-10-22, type: text, topic: 回测数据清洗, experience_type: result, summary: 清洗管线跑通，提炼数据清洗方法论, contains_sensitive: false, derived_experience: A_emp008_001, pushed_public: false }
+
+  - week: 2026-W44
+    phase: 数据质量校验
+    fragments:
+      - { fragment_id: F_emp008_20261027, date: 2026-10-27, type: text, topic: 回测数据清洗, experience_type: decision, summary: 设计数据质量校验规则，覆盖完整性与一致性, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp008_20261029, date: 2026-10-29, type: text, topic: 回测数据清洗, experience_type: result, summary: 校验规则上线，拦截多批脏数据, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp008_20261030, date: 2026-10-30, type: file, topic: 回测数据清洗, experience_type: result, summary: 输出数据质量日报模板, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W45
+    phase: 多源数据对齐
+    fragments:
+      - { fragment_id: F_emp008_20261103, date: 2026-11-03, type: text, topic: 回测数据清洗, experience_type: pitfall, summary: 排查多源数据时间戳不一致导致的回测偏差, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp008_20261105, date: 2026-11-05, type: text, topic: 回测数据清洗, experience_type: result, summary: 完成多源数据对齐方案，回测结果可复现, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W46
+    phase: 数据管线性能优化
+    fragments:
+      - { fragment_id: F_emp008_20261110, date: 2026-11-10, type: text, topic: 回测数据清洗, experience_type: decision, summary: 优化清洗管线吞吐，应对历史数据回灌压力, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp008_20261112, date: 2026-11-12, type: screenshot, topic: 回测数据清洗, experience_type: result, summary: 截图记录管线优化前后的耗时对比, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W47
+    phase: 数据血缘与追溯
+    fragments:
+      - { fragment_id: F_emp008_20261117, date: 2026-11-17, type: text, topic: 回测数据清洗, experience_type: decision, summary: 建立数据血缘记录，支持问题数据回溯到原始来源, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp008_20261119, date: 2026-11-19, type: text, topic: 回测数据清洗, experience_type: reflection, summary: 反思数据质量对回测结论可信度的影响, contains_sensitive: false, derived_experience: null, pushed_public: true }
+
+  - week: 2026-W48
+    phase: 月度数据复盘
+    fragments:
+      - { fragment_id: F_emp008_20261124, date: 2026-11-24, type: text, topic: 回测数据清洗, experience_type: reflection, summary: 复盘本月数据管线运行质量与敏感字段脱敏合规情况, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp008_20261126, date: 2026-11-26, type: text, topic: 回测数据清洗, experience_type: reflection, summary: 整理下月数据覆盖范围扩展计划, contains_sensitive: false, derived_experience: null, pushed_public: false }

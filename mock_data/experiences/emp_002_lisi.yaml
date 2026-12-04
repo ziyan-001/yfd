@@ -1,0 +1,55 @@
+# 李四（emp_002）经历骨架 —— 按周划分
+# 工作日：2026-10-19 ~ 2026-11-27（W43-W48，共 30 天）。
+# 项目：proj_002 订单服务容错治理
+
+user_id: emp_002
+name: 李四
+project_id: proj_002
+
+a_class_links:
+  - { knowledge_id: A_emp002_001, topic: 熔断, contributed_date: 2026-10-21, authority: L2, status: disputed, resolved: 2, unresolved: 3 }
+  - { knowledge_id: A_emp002_002, topic: 线程池隔离, contributed_date: 2026-10-28, authority: L2, resolved: 4, unresolved: 1 }
+  - { knowledge_id: A_emp002_003, topic: 服务降级, contributed_date: 2026-11-04, authority: L2, resolved: 3, unresolved: 2 }
+
+conflicts:
+  - { knowledge_id: A_emp002_001, topic: 熔断, conflicts_with: A_emp001_001, note: 李四推 Hystrix，与张三 Sentinel 方案冲突，disputed 降权并列 }
+
+weeks:
+  - week: 2026-W43
+    phase: Hystrix 熔断接入
+    fragments:
+      - { fragment_id: F_emp002_20261019, date: 2026-10-19, type: text, topic: 熔断, experience_type: decision, summary: 订单服务接入 Hystrix，评估与现有 Spring 体系的集成成本, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp002_20261021, date: 2026-10-21, type: text, topic: 熔断, experience_type: result, summary: Hystrix 上线后实测，记录降级效果与线程池开销问题, contains_sensitive: false, derived_experience: A_emp002_001, pushed_public: false }
+      - { fragment_id: F_emp002_20261022, date: 2026-10-22, type: screenshot, topic: 熔断, experience_type: pitfall, summary: 截图记录 Hystrix 线程池打满导致的请求堆积现象, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W44
+    phase: 线程池隔离调优
+    fragments:
+      - { fragment_id: F_emp002_20261027, date: 2026-10-27, type: text, topic: 线程池隔离, experience_type: decision, summary: 为不同下游接口划分独立线程池，避免相互影响, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp002_20261028, date: 2026-10-28, type: text, topic: 线程池隔离, experience_type: result, summary: 线程池隔离上线后堆积问题缓解，提炼隔离经验, contains_sensitive: false, derived_experience: A_emp002_002, pushed_public: false }
+      - { fragment_id: F_emp002_20261029, date: 2026-10-29, type: text, topic: 线程池隔离, experience_type: reflection, summary: 反思线程池参数设置，记录容量评估方法, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W45
+    phase: 服务降级策略落地
+    fragments:
+      - { fragment_id: F_emp002_20261103, date: 2026-11-03, type: text, topic: 服务降级, experience_type: decision, summary: 设计非核心接口的降级开关与兜底返回, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp002_20261104, date: 2026-11-04, type: text, topic: 服务降级, experience_type: result, summary: 降级开关演练通过，提炼降级策略经验, contains_sensitive: false, derived_experience: A_emp002_003, pushed_public: false }
+      - { fragment_id: F_emp002_20261106, date: 2026-11-06, type: text, topic: 熔断, experience_type: reflection, summary: 对比 Hystrix 与同事 Sentinel 方案的差异，记录选型思考, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W46
+    phase: 日常维护与问题排查
+    fragments:
+      - { fragment_id: F_emp002_20261110, date: 2026-11-10, type: text, topic: 服务降级, experience_type: pitfall, summary: 排查降级开关误触发问题，定位到配置中心推送异常, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp002_20261112, date: 2026-11-12, type: screenshot, topic: 线程池隔离, experience_type: result, summary: 截图记录线程池监控大盘的稳定运行状态, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W47
+    phase: 容错组件版本升级
+    fragments:
+      - { fragment_id: F_emp002_20261117, date: 2026-11-17, type: text, topic: 熔断, experience_type: decision, summary: 评估 Hystrix 停止维护后的替代方案，记录迁移考量, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp002_20261119, date: 2026-11-19, type: file, topic: 服务降级, experience_type: result, summary: 输出降级演练报告，归档到项目文档, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W48
+    phase: 月度复盘
+    fragments:
+      - { fragment_id: F_emp002_20261124, date: 2026-11-24, type: text, topic: 线程池隔离, experience_type: reflection, summary: 复盘近一月容错治理效果，整理待改进项, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp002_20261126, date: 2026-11-26, type: text, topic: 服务降级, experience_type: reflection, summary: 记录降级策略在大促预案中的角色与缺口, contains_sensitive: false, derived_experience: null, pushed_public: true }

@@ -1,0 +1,429 @@
+# 周九（emp_006）日报 —— 覆盖全部在职工作日
+# 弧线：回测框架选型 → 因子有效性检验 → 过拟合防范 → 研究流程规范化 → 因子库扩展 → 月度复盘；
+#       与吴十在「择时策略框架」上结论相悖，11-06 双向呼应。
+# 每条 summary 50-150 字。
+
+user_id: emp_006
+name: 周九
+employment: { start_date: 2026-10-19, end_date: 2026-11-27, workdays: 30 }
+
+daily_reports:
+  - report_id: DR_emp006_20261019
+    date: 2026-10-19
+    fragments: [F_emp006_20261019]
+    derived_experiences: []
+    pushed_public_refs: [crawl:backtrader_docs, crawl:vnpy_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：对比主流回测框架，从策略表达能力、回测性能与二次开发成本三个维度做量化评估。
+      **关键动作与结果**：初筛 Backtrader、VNPY 等五个框架后缩小到两个候选，整理功能对比表并跑日频基准回测；检索公开框架文档补充事件驱动与向量化两种架构的差异。
+      **风险与下一步**：性能基准只覆盖日频，分钟级回测与多策略并发的表现仍未知，需补充压测；对比文档待周三评审。
+    status: confirmed
+    created_at: 2026-10-19 18:00:00
+    confirmed_at: 2026-10-19 18:30:00
+
+  - report_id: DR_emp006_20261020
+    date: 2026-10-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与交易团队对齐研究平台到实盘的接口需求与数据口径，明确回测与实盘的一致性边界。
+      **关键动作与结果**：梳理下单、撤单、持仓同步三类接口的字段与时序要求，形成需求清单，并记录复权方式、停牌处理、成交价口径等五项待确认项。
+      **风险与下一步**：五项口径尚未定稿，若回测与实盘不一致，后续所有策略结论都会失真，需与数据团队本周内确认。
+    status: confirmed
+    created_at: 2026-10-20 18:00:00
+    confirmed_at: 2026-10-20 18:30:00
+
+  - report_id: DR_emp006_20261021
+    date: 2026-10-21
+    fragments: [F_emp006_20261021]
+    derived_experiences: [A_emp006_001]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：输出回测框架选型报告，确定研究平台底座与二次开发路线。
+      **关键动作与结果**：给出主选与备选方案，说明各自在策略表达能力、回测速度与生态上的优劣，附各框架功能与性能对比截图，选型报告通过评审。
+      **风险与下一步**：二次开发工作量评估偏乐观，尤其实盘对接模块，需拆解里程碑并按月核对进度。
+    status: confirmed
+    created_at: 2026-10-21 18:00:00
+    confirmed_at: 2026-10-21 18:30:00
+
+  - report_id: DR_emp006_20261022
+    date: 2026-10-22
+    fragments: [F_emp006_20261022]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘选型时对未来扩展性的考虑是否充分，避免只看当前需求导致迁移成本高。
+      **关键动作与结果**：补充多策略并行、实盘对接、数据源扩展三项评估维度并修正评分表，确认主选方案在这三项上仍占优，结论同步选型报告。
+      **风险与下一步**：后续若新增另类数据源，仍需重新评估存储与计算成本，不能假设当前架构一劳永逸。
+    status: confirmed
+    created_at: 2026-10-22 18:00:00
+    confirmed_at: 2026-10-22 18:30:00
+
+  - report_id: DR_emp006_20261023
+    date: 2026-10-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：清理一批历史因子的样本数据，统一复权方式与停牌处理口径。
+      **关键动作与结果**：核对后发现前复权、后复权与不复权三种口径并存，统一为后复权，停牌日按置空处理，重新入库并登记口径变更记录。
+      **风险与下一步**：口径变更会影响历史回测结果，需通知各策略组重跑并确认差异，避免新旧结论混用。
+    status: confirmed
+    created_at: 2026-10-23 18:00:00
+    confirmed_at: 2026-10-23 18:30:00
+
+  - report_id: DR_emp006_20261026
+    date: 2026-10-26
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：参加投研例会，汇报回测平台选型结论与实施排期。
+      **关键动作与结果**：收集各策略组对接口、性能与数据口径的反馈，整理成待办清单并分派到各组，同步下一次评审的时间节点。
+      **风险与下一步**：排期与策略组的研究节奏存在冲突，需在下次例会前对齐优先级，避免平台建设与策略迭代互相阻塞。
+    status: confirmed
+    created_at: 2026-10-26 18:00:00
+    confirmed_at: 2026-10-26 18:30:00
+
+  - report_id: DR_emp006_20261027
+    date: 2026-10-27
+    fragments: [F_emp006_20261027]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_quant_factor]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：设计因子有效性的统计检验流程，重点规避前视偏差与样本内过拟合。
+      **关键动作与结果**：明确 IC 均值、分层单调性与换手率三项检验门槛，规定因子计算只使用截至当日可得信息；比对公开的因子检验方法论，补充分组回测与显著性检验步骤。
+      **风险与下一步**：门槛值目前是经验设定，仍需用历史数据校准，避免过严把有效因子误杀或过松放进噪声因子。
+    status: confirmed
+    created_at: 2026-10-27 18:00:00
+    confirmed_at: 2026-10-27 18:30:00
+
+  - report_id: DR_emp006_20261028
+    date: 2026-10-28
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：修复因子计算脚本中的未来函数问题。
+      **关键动作与结果**：将计算窗口调整为只使用截至当日可得信息，移除对次日收盘价的隐式引用，回归后因子值分布恢复合理，并补充覆盖该场景的回归用例。
+      **风险与下一步**：同类脚本可能还有隐藏的未来函数，需对因子库全量排查一遍，排查清单已排入本周任务。
+    status: confirmed
+    created_at: 2026-10-28 18:00:00
+    confirmed_at: 2026-10-28 18:30:00
+
+  - report_id: DR_emp006_20261029
+    date: 2026-10-29
+    fragments: [F_emp006_20261029]
+    derived_experiences: [A_emp006_002]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：跑通因子检验流程，对一批候选因子完成显著性检验。
+      **关键动作与结果**：按 IC 与分层收益筛出有效因子进入下一步研究，记录每个因子的检验指标与淘汰原因，检验脚本与结论归档到项目文档。
+      **风险与下一步**：本轮仅做样本内检验，尚未做样本外验证，暂不能判断因子是否可直接使用。
+    status: confirmed
+    created_at: 2026-10-29 18:00:00
+    confirmed_at: 2026-10-29 18:30:00
+
+  - report_id: DR_emp006_20261030
+    date: 2026-10-30
+    fragments: [F_emp006_20261030]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：记录样本区间选择不当导致因子显著性虚高的踩坑。
+      **关键动作与结果**：复现发现同一因子换一段样本区间后 IC 从 0.06 掉到 0.01，改用滚动窗口与样本外检验后结论更稳健，将样本区间选择要求写入流程规范并同步各策略组。
+      **风险与下一步**：滚动窗口长度尚无统一标准，需按因子类型分类给出建议值，否则规范难以落地执行。
+    status: confirmed
+    created_at: 2026-10-30 18:00:00
+    confirmed_at: 2026-10-30 18:30:00
+
+  - report_id: DR_emp006_20261102
+    date: 2026-11-02
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理本月新挖掘因子的清单并按质量分级归档。
+      **关键动作与结果**：按显著性与稳健性把因子分为三级，更新因子库元数据、计算逻辑与负责人，形成可检索的归档清单并同步各策略组查阅。
+      **风险与下一步**：三级因子的跟踪机制未定，缺少定期复核与下线规则，时间久了容易积累失效因子。
+    status: confirmed
+    created_at: 2026-11-02 18:00:00
+    confirmed_at: 2026-11-02 18:30:00
+
+  - report_id: DR_emp006_20261103
+    date: 2026-11-03
+    fragments: [F_emp006_20261103]
+    derived_experiences: []
+    pushed_public_refs: [crawl:backtrader_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：制定样本外验证与参数稳健性检验规范，降低策略过拟合风险。
+      **关键动作与结果**：明确样本外区间占比不低于三成、参数敏感性测试的扰动幅度与滚动验证的执行步骤，设定通过门槛；比对公开的过拟合防范资料补充检验项。
+      **风险与下一步**：规范落地需要回测平台支持批量参数扫描，需评估平台改造量，否则研究员只能手工执行。
+    status: confirmed
+    created_at: 2026-11-03 18:00:00
+    confirmed_at: 2026-11-03 18:30:00
+
+  - report_id: DR_emp006_20261104
+    date: 2026-11-04
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：协助交易团队核对一个策略的回测与实盘差异。
+      **关键动作与结果**：逐笔比对成交价与滑点，定位到回测中的滑点假设偏乐观，修正模型参数后重跑，回测与实盘的收益差由 8% 收敛到 2% 以内。
+      **风险与下一步**：冲击成本模型仍偏简单，大单场景需引入分档撮合假设，否则规模放大后差异会再次扩大。
+    status: confirmed
+    created_at: 2026-11-04 18:00:00
+    confirmed_at: 2026-11-04 18:30:00
+
+  - report_id: DR_emp006_20261105
+    date: 2026-11-05
+    fragments: [F_emp006_20261105]
+    derived_experiences: [A_emp006_003]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：用新规范复核存量策略，筛掉两条过拟合策略。
+      **关键动作与结果**：两条策略在样本外区间收益显著衰减，按规范判定为过拟合并移出实盘池；整理检验规范与典型案例在组内同步，供研究员复用。
+      **风险与下一步**：被筛掉的策略需评估是否可改造，避免直接废弃造成前期研究浪费，改造方向需单独立项。
+    status: confirmed
+    created_at: 2026-11-05 18:00:00
+    confirmed_at: 2026-11-05 18:30:00
+
+  - report_id: DR_emp006_20261106
+    date: 2026-11-06
+    fragments: [F_emp006_20261106]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与交易团队讨论择时框架，记录研究视角与实盘视角的差异。
+      **关键动作与结果**：研究侧基于回测看好信号收益，交易侧指出滑点与冲击成本侵蚀后实盘为负，双方结论尚不一致，约定用联合回测数据做仲裁。
+      **风险与下一步**：联合回测需先统一成本假设、成交价口径与样本区间，下周执行前必须对齐，否则仲裁结论仍会分裂。
+    status: confirmed
+    created_at: 2026-11-06 18:00:00
+    confirmed_at: 2026-11-06 18:30:00
+
+  - report_id: DR_emp006_20261109
+    date: 2026-11-09
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘一个选股策略的业绩归因，拆解收益来源。
+      **关键动作与结果**：把超额收益拆为因子收益、行业暴露与风格贡献三部分，发现风格暴露贡献过高，输出归因报告供投资经理参考。
+      **风险与下一步**：风格暴露的解释力偏弱，需补充风格因子定义与中性化处理后再归因，否则易把风格收益误判为选股能力。
+    status: confirmed
+    created_at: 2026-11-09 18:00:00
+    confirmed_at: 2026-11-09 18:30:00
+
+  - report_id: DR_emp006_20261110
+    date: 2026-11-10
+    fragments: [F_emp006_20261110]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：输出策略研究标准流程文档，统一研究执行口径。
+      **关键动作与结果**：把因子检验、过拟合防范与样本外验证三块内容串成标准流程，明确每个环节的输入输出、门槛与责任人，发各策略组遵照执行。
+      **风险与下一步**：流程执行目前依赖人工检查，需在回测平台侧加自动化校验点，否则规范容易被绕过。
+    status: confirmed
+    created_at: 2026-11-10 18:00:00
+    confirmed_at: 2026-11-10 18:30:00
+
+  - report_id: DR_emp006_20261111
+    date: 2026-11-11
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：维护因子词表，合并几个同义因子标签。
+      **关键动作与结果**：把重复表达的动量类与波动类标签合并，保留别名映射，保持标签体系可控，便于检索、去重与跨策略对比，更新后同步各策略组。
+      **风险与下一步**：合并标签会影响历史卡片与报告的检索命中，需保留别名映射并观察一周检索效果。
+    status: confirmed
+    created_at: 2026-11-11 18:00:00
+    confirmed_at: 2026-11-11 18:30:00
+
+  - report_id: DR_emp006_20261112
+    date: 2026-11-12
+    fragments: [F_emp006_20261112]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_quant_factor]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘因子库建设一个月的覆盖度与缺口。
+      **关键动作与结果**：统计各类因子的数量与覆盖率，识别风格与质量类因子明显不足，比对公开因子研究资料补充挖掘思路，形成补充计划排入下月。
+      **风险与下一步**：质量类因子数据可得性差，需先评估数据源覆盖与更新频率，再决定是否立项。
+    status: confirmed
+    created_at: 2026-11-12 18:00:00
+    confirmed_at: 2026-11-12 18:30:00
+
+  - report_id: DR_emp006_20261113
+    date: 2026-11-13
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：配合风控合规复核策略的持仓集中度与换手率指标。
+      **关键动作与结果**：逐项核对单票集中度、行业集中度与年化换手率，确认均在合规阈值内，输出复核结论归档供合规留档。
+      **风险与下一步**：换手率已接近阈值上限，后续因子迭代需同步评估对换手的影响，避免上线即触线。
+    status: confirmed
+    created_at: 2026-11-13 18:00:00
+    confirmed_at: 2026-11-13 18:30:00
+
+  - report_id: DR_emp006_20261116
+    date: 2026-11-16
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：评估研究平台在新因子批量回测下的性能。
+      **关键动作与结果**：压测发现并行度不足、中间结果反复读写磁盘造成 I/O 瓶颈，量化各环节耗时占比，准备扩容与调度优化方案。
+      **风险与下一步**：扩容涉及资源预算与排期，方案已提交评审，落地前批量回测耗时会持续偏高。
+    status: confirmed
+    created_at: 2026-11-16 18:00:00
+    confirmed_at: 2026-11-16 18:30:00
+
+  - report_id: DR_emp006_20261117
+    date: 2026-11-17
+    fragments: [F_emp006_20261117]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：新增一批因子并完成有效性检验。
+      **关键动作与结果**：三条因子通过显著性与稳健性门槛，进入实盘观察池持续跟踪；建立观察池看板，展示 IC 走势与分组收益供日常查看。
+      **风险与下一步**：实盘观察期至少一个月，需提前设定观察指标与失效退出条件，避免因子衰减后仍留在池中。
+    status: confirmed
+    created_at: 2026-11-17 18:00:00
+    confirmed_at: 2026-11-17 18:30:00
+
+  - report_id: DR_emp006_20261118
+    date: 2026-11-18
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：排查因子在不同样本区间表现反转的问题。
+      **关键动作与结果**：对比多个区间后确认是市场风格切换所致，补充行业与风格中性化处理后重跑，因子 IC 的正负方向恢复一致。
+      **风险与下一步**：风格中性化会削弱因子原始收益，需在收益与稳健之间权衡，必要时按风格分域分别检验。
+    status: confirmed
+    created_at: 2026-11-18 18:00:00
+    confirmed_at: 2026-11-18 18:30:00
+
+  - report_id: DR_emp006_20261119
+    date: 2026-11-19
+    fragments: [F_emp006_20261119]
+    derived_experiences: []
+    pushed_public_refs: [crawl:backtrader_docs, crawl:vnpy_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：评估回测框架在新因子上的性能表现。
+      **关键动作与结果**：记录向量化计算与中间结果缓存两处可优化点，估算优化后的提速空间；比对公开回测框架资料，确认实现路径可行。
+      **风险与下一步**：缓存可能引入数据一致性风险，上线前需做一致性校验，避免回测结果与直算不一致。
+    status: confirmed
+    created_at: 2026-11-19 18:00:00
+    confirmed_at: 2026-11-19 18:30:00
+
+  - report_id: DR_emp006_20261120
+    date: 2026-11-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理研究月报素材，汇总本月研究产出。
+      **关键动作与结果**：梳理因子挖掘、策略筛选与过拟合防范三块工作的成果、量化收益与待改进项，形成初稿供月度复盘会议讨论。
+      **风险与下一步**：初稿偏重动作描述，量化收益数据还需补齐，避免只讲做了什么不讲效果。
+    status: confirmed
+    created_at: 2026-11-20 18:00:00
+    confirmed_at: 2026-11-20 18:30:00
+
+  - report_id: DR_emp006_20261123
+    date: 2026-11-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：参加月度投研复盘，汇报研究平台与因子库建设进展。
+      **关键动作与结果**：汇报平台底座建设、因子库覆盖提升与筛选策略的量化收益，说明下阶段计划，团队认可进展并同意下月继续推进。
+      **风险与下一步**：下月需补齐风格与质量因子缺口，排期已与策略组对齐，但人力投入仍需确认。
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp006_20261124
+    date: 2026-11-24
+    fragments: [F_emp006_20261124]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘本月策略筛选效果，识别检验规范的盲区。
+      **关键动作与结果**：发现极端行情下样本外容易失效、规范未能覆盖尾部风险，列入下月改进清单并排入迭代。
+      **风险与下一步**：需补充极端行情的历史样本，检验规范才能覆盖尾部场景，否则同类问题还会复发。
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp006_20261125
+    date: 2026-11-25
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与交易团队同步择时框架争议的最新回测数据。
+      **关键动作与结果**：双方对比多组成本假设下的收益表现，约定下周做一次联合回测仲裁以统一结论，仲裁方案发双方成员提前对齐口径。
+      **风险与下一步**：双方对成本假设分歧仍在，若口径不一致，仲裁结论仍会分裂，需提前锁定统一成本模型。
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp006_20261126
+    date: 2026-11-26
+    fragments: [F_emp006_20261126]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_quant_factor]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理下月因子研究计划与优先级。
+      **关键动作与结果**：聚焦低相关性因子与另类数据来源，比对公开资料补充挖掘思路，计划同步投研团队确认优先级与资源分配。
+      **风险与下一步**：另类数据采购成本高、可得性不确定，需先做小样本可行性验证再决定是否投入。
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp006_20261127
+    date: 2026-11-27
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：月度收尾，归档本月研究成果与回测记录。
+      **关键动作与结果**：更新因子库元数据与各因子置信度标记，同步各策略组确认，并更新研究看板展示最新覆盖与状态。
+      **风险与下一步**：置信度标记依赖主观判断，需建立统一的评分依据，否则不同研究员的标记口径会不一致。
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00

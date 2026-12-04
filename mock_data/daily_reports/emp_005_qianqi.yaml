@@ -1,0 +1,63 @@
+# 钱七（emp_005）日报 —— 覆盖全部在职工作日（入职第一周，仅 5 天）
+# 弧线：环境搭建 → 提问（后端可命中）→ 跑通接口 → 误问前端（域隔离不可命中）→ 周总结；无 A 类贡献。
+# 每条 summary 50-150 字。
+
+user_id: emp_005
+name: 钱七
+employment: { start_date: 2026-11-23, end_date: 2026-11-27, workdays: 5 }
+
+daily_reports:
+  - report_id: DR_emp005_20261123
+    date: 2026-11-23
+    fragments: [F_emp005_20261123]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 入职第一天配置开发环境，遇依赖版本冲突，排查后解决；熟悉后端技术部的代码库结构、分支策略与开发规范文档。
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp005_20261124
+    date: 2026-11-24
+    fragments: [F_emp005_20261124]
+    derived_experiences: []
+    pushed_public_refs: [crawl:so_backend]
+    contains_sensitive: false
+    summary: 提问：后端服务本地启动报端口占用如何处理。检索到相关后端经验与公开资料，按建议释放占用端口后启动成功，记录排查步骤。
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp005_20261125
+    date: 2026-11-25
+    fragments: [F_emp005_20261125]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 本地环境跑通首个接口，截图记录响应结果与请求参数；在导师指导下走读了订单服务的核心链路与关键类，走读笔记已整理供后续复习。
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp005_20261126
+    date: 2026-11-26
+    fragments: [F_emp005_20261126]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 误问：前端构建报错如何排查。因本人属后端域，前端域内容检索不到，确认了系统的域隔离机制，改向后端同事请教。
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp005_20261127
+    date: 2026-11-27
+    fragments: [F_emp005_20261127]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 第一周总结：熟悉代码库结构与开发流程，记录待学习的技术清单（熔断、连接池、服务降级），下周开始认领小任务。
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00

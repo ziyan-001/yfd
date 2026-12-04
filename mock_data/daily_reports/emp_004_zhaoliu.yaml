@@ -1,0 +1,341 @@
+# 赵六（emp_004）日报 —— 覆盖全部在职工作日
+# 弧线：日志规范制定 → 采集链路 → 脱敏合规 → 告警配置 → 跨团队推广 → 月度复盘；
+#       含内部项目名「日志体系治理」与手机号明文等敏感内容，位于 B 类日报正文，对应 A 类「日志规范」origin 私密，演示脱敏审核。
+# 每条 summary 50-150 字。
+
+user_id: emp_004
+name: 赵六
+employment: { start_date: 2026-10-19, end_date: 2026-11-27, workdays: 30 }
+
+daily_reports:
+  - report_id: DR_emp004_20261019
+    date: 2026-10-19
+    fragments: [F_emp004_20261019]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_logging]
+    contains_sensitive: false
+    summary: 调研「日志体系治理」项目日志现状，梳理各服务字段不统一的问题，制定统一字段规范初稿；检索到公开的日志治理资料，已收藏参考。
+    status: confirmed
+    created_at: 2026-10-19 18:00:00
+    confirmed_at: 2026-10-19 18:30:00
+
+  - report_id: DR_emp004_20261020
+    date: 2026-10-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 配合信息安全团队做一次日志合规自查，确认敏感字段的采集边界，输出需整改项清单并发各服务负责人，整改清单已跟踪到各负责人。
+    status: confirmed
+    created_at: 2026-10-20 18:00:00
+    confirmed_at: 2026-10-20 18:30:00
+
+  - report_id: DR_emp004_20261021
+    date: 2026-10-21
+    fragments: [F_emp004_20261021]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 日志规范评审通过，整理脱敏要求与字段清单并发布到项目空间；评审中识别出含内部项目名与手机号样例的日志条目，列入次日重点核查。
+    status: confirmed
+    created_at: 2026-10-21 18:00:00
+    confirmed_at: 2026-10-21 18:30:00
+
+  - report_id: DR_emp004_20261022
+    date: 2026-10-22
+    fragments: [F_emp004_20261022]
+    derived_experiences: [A_emp004_001]
+    pushed_public_refs: []
+    contains_sensitive: true
+    summary: 截图发现某服务日志明文打印了手机号 138****1234，立即通知对应开发修复，并在规范中补充提交前的脱敏校验卡点。
+    status: confirmed
+    created_at: 2026-10-22 18:00:00
+    confirmed_at: 2026-10-22 18:30:00
+
+  - report_id: DR_emp004_20261023
+    date: 2026-10-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 处理一台采集节点磁盘告警，清理过期日志并调整保留策略，补充磁盘水位监控阈值避免再次告警，监控阈值已上线观察无复发。
+    status: confirmed
+    created_at: 2026-10-23 18:00:00
+    confirmed_at: 2026-10-23 18:30:00
+
+  - report_id: DR_emp004_20261026
+    date: 2026-10-26
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 与开发团队对齐日志字段的落地节奏，排定各服务的接入计划与负责人，跟踪每周整改进度并同步周会，接入进度已纳入周会跟踪。
+    status: confirmed
+    created_at: 2026-10-26 18:00:00
+    confirmed_at: 2026-10-26 18:30:00
+
+  - report_id: DR_emp004_20261027
+    date: 2026-10-27
+    fragments: [F_emp004_20261027]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 采集链路接入「日志体系治理」项目，日志统一上报到中心，完成首批三个核心服务的接入验证与字段回归，接入验证报告已归档到项目文档。
+    status: confirmed
+    created_at: 2026-10-27 18:00:00
+    confirmed_at: 2026-10-27 18:30:00
+
+  - report_id: DR_emp004_20261028
+    date: 2026-10-28
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 排查采集端的一个时间戳偏差问题，确认是节点时区配置不一致，已统一为 UTC+8 并复测时间对齐，复测结论已归档到项目文档。
+    status: confirmed
+    created_at: 2026-10-28 18:00:00
+    confirmed_at: 2026-10-28 18:30:00
+
+  - report_id: DR_emp004_20261029
+    date: 2026-10-29
+    fragments: [F_emp004_20261029]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_logging]
+    contains_sensitive: false
+    summary: 排查日志丢失问题，定位到采集端限流配置不合理导致高峰丢弃，调整阈值后恢复；比对公开日志采集资料补充建议。
+    status: confirmed
+    created_at: 2026-10-29 18:00:00
+    confirmed_at: 2026-10-29 18:30:00
+
+  - report_id: DR_emp004_20261030
+    date: 2026-10-30
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 协助业务侧核对监管报送所需的日志字段完整性，补全两处缺失字段，确认报送链路数据可追溯，补全字段已上线并回归通过。
+    status: confirmed
+    created_at: 2026-10-30 18:00:00
+    confirmed_at: 2026-10-30 18:30:00
+
+  - report_id: DR_emp004_20261102
+    date: 2026-11-02
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 规划日志存储的冷热分层方案，热数据保留 7 天在线、冷数据归档，预估可降低长期存储成本约四成，方案已提交数据中台评审。
+    status: confirmed
+    created_at: 2026-11-02 18:00:00
+    confirmed_at: 2026-11-02 18:30:00
+
+  - report_id: DR_emp004_20261103
+    date: 2026-11-03
+    fragments: [F_emp004_20261103]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 跑全量脱敏扫描，清理残留的内部项目名与手机号明文，输出待整改清单并按服务分派责任团队，整改清单已同步各责任团队。
+    status: confirmed
+    created_at: 2026-11-03 18:00:00
+    confirmed_at: 2026-11-03 18:30:00
+
+  - report_id: DR_emp004_20261104
+    date: 2026-11-04
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 跟进两个服务的脱敏整改，验证修复后日志无敏感信息，标记整改完成并更新合规台账，同步信息安全团队复核并归档结论。
+    status: confirmed
+    created_at: 2026-11-04 18:00:00
+    confirmed_at: 2026-11-04 18:30:00
+
+  - report_id: DR_emp004_20261105
+    date: 2026-11-05
+    fragments: [F_emp004_20261105]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 输出日志脱敏合规检查报告，统计扫描覆盖范围与整改完成率，归档作为合规审计的依据材料，报告已归档作为合规审计的依据。
+    status: confirmed
+    created_at: 2026-11-05 18:00:00
+    confirmed_at: 2026-11-05 18:30:00
+
+  - report_id: DR_emp004_20261106
+    date: 2026-11-06
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 调整日志采集的采样策略，在非核心链路降低采集量以控制成本，确认核心交易与估值链路不受影响，核心链路采样保持不变以保障排查。
+    status: confirmed
+    created_at: 2026-11-06 18:00:00
+    confirmed_at: 2026-11-06 18:30:00
+
+  - report_id: DR_emp004_20261109
+    date: 2026-11-09
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 梳理「日志体系治理」项目的告警需求，与业务确认需监控的错误率、延迟与采集量指标口径及分级阈值，告警需求清单已形成待配置。
+    status: confirmed
+    created_at: 2026-11-09 18:00:00
+    confirmed_at: 2026-11-09 18:30:00
+
+  - report_id: DR_emp004_20261110
+    date: 2026-11-10
+    fragments: [F_emp004_20261110]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_logging]
+    contains_sensitive: false
+    summary: 基于日志规范配置错误率告警阈值，覆盖核心交易与估值链路，设置分级通知到值班群；比对公开日志告警资料。
+    status: confirmed
+    created_at: 2026-11-10 18:00:00
+    confirmed_at: 2026-11-10 18:30:00
+
+  - report_id: DR_emp004_20261111
+    date: 2026-11-11
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 处理一次误报告警，微调阈值与收敛窗口，减少对值班的干扰，观察两日告警量回归正常水平，告警量已回归正常无新增误报。
+    status: confirmed
+    created_at: 2026-11-11 18:00:00
+    confirmed_at: 2026-11-11 18:30:00
+
+  - report_id: DR_emp004_20261112
+    date: 2026-11-12
+    fragments: [F_emp004_20261112]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 截图记录告警大盘首次触发并正确通知到值班群，验证从采集、解析到告警分发的全链路通畅，全链路验证结论已归档到项目文档。
+    status: confirmed
+    created_at: 2026-11-12 18:00:00
+    confirmed_at: 2026-11-12 18:30:00
+
+  - report_id: DR_emp004_20261113
+    date: 2026-11-13
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 整理本周日志体系运行情况（采集量、告警、脱敏整改进度），输出给团队周会同步并更新看板，看板数据已更新到最新一周。
+    status: confirmed
+    created_at: 2026-11-13 18:00:00
+    confirmed_at: 2026-11-13 18:30:00
+
+  - report_id: DR_emp004_20261116
+    date: 2026-11-16
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 准备跨团队日志规范推广材料，梳理接入痛点、量化收益与常见问题，定稿后安排下周宣讲，宣讲材料已发相关团队提前预约时间。
+    todo: [完成日志规范推广材料定稿]
+    status: confirmed
+    created_at: 2026-11-16 18:00:00
+    confirmed_at: 2026-11-16 18:30:00
+
+  - report_id: DR_emp004_20261117
+    date: 2026-11-17
+    fragments: [F_emp004_20261117]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 推动其他团队接入统一日志规范，记录接入过程中的字段映射差异与权限申请痛点，形成 FAQ 初稿，FAQ 已补充常见接入问题。
+    status: confirmed
+    created_at: 2026-11-17 18:00:00
+    confirmed_at: 2026-11-17 18:30:00
+
+  - report_id: DR_emp004_20261118
+    date: 2026-11-18
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 协助一个新接入团队排查日志上报失败问题，定位到网络策略限制，协调开通端口后上报恢复正常，恢复情况已观察两日保持稳定。
+    status: confirmed
+    created_at: 2026-11-18 18:00:00
+    confirmed_at: 2026-11-18 18:30:00
+
+  - report_id: DR_emp004_20261119
+    date: 2026-11-19
+    fragments: [F_emp004_20261119]
+    derived_experiences: []
+    pushed_public_refs: [crawl:aliyun_logging]
+    contains_sensitive: false
+    summary: 反思规范推广中的阻力，沉淀一套从试点到铺开的沟通与激励方法，供后续团队复用；比对公开资料补充做法，方法已补充到推广培训材料。
+    status: confirmed
+    created_at: 2026-11-19 18:00:00
+    confirmed_at: 2026-11-19 18:30:00
+
+  - report_id: DR_emp004_20261120
+    date: 2026-11-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 优化日志查询索引，缩短常见问题（按 trace_id、按服务、按错误码）的检索响应时间，压测通过，压测结论已归档到项目文档。
+    status: confirmed
+    created_at: 2026-11-20 18:00:00
+    confirmed_at: 2026-11-20 18:30:00
+
+  - report_id: DR_emp004_20261123
+    date: 2026-11-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 参加月度运维复盘，汇报日志体系治理一个月的效果、遗留问题与下月向剩余业务线的推广计划，推广计划已纳入下月季初排期。
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp004_20261124
+    date: 2026-11-24
+    fragments: [F_emp004_20261124]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 复盘「日志体系治理」项目日志体系一个月的运行质量，统计脱敏整改完成率与告警准确率，识别两处改进项，改进项已排入下月治理计划。
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp004_20261125
+    date: 2026-11-25
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 配合合规审计提供日志留存策略与访问权限控制的证明材料，确认审计项无异常，记录待补材料，待补材料已明确责任人和期限。
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp004_20261126
+    date: 2026-11-26
+    fragments: [F_emp004_20261126]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 整理下月日志成本优化与归档策略，平衡查询效率与存储开销，输出方案初稿供团队评审，评审通过后排定下月灰度节奏。
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp004_20261127
+    date: 2026-11-27
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: 月度收尾，规划下月将日志规范推广到剩余业务线，明确首批试点团队与接入时间节点，已同步首批试点团队的负责人确认排期。
+    todo: [启动日志规范跨团队推广试点]
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00

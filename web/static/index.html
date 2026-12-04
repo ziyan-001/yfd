@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识库</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github.min.css" id="hljs-light" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github-dark.min.css" id="hljs-dark" disabled />
+</head>
+<body>
+  <div id="banner" class="banner hidden"></div>
+
+  <header class="topbar">
+    <div class="brand">🧠 知识库</div>
+    <nav class="tabs" id="nav">
+      <a class="tab" href="#/home" data-route="home">🏠 概览</a>
+      <a class="tab" href="#/search" data-route="search">🌐 经验查询</a>
+      <a class="tab" href="#/projects" data-route="projects">📁 项目</a>
+      <a class="tab" href="#/chat" data-route="chat">💬 问经验</a>
+      <a class="tab" href="#/review" data-route="review">📓 个人回顾</a>
+    </nav>
+    <div class="topbar-right">
+      <button id="capability-pill" class="cap-pill" title="查看系统能力状态">能力检测中…</button>
+      <span id="caller-label" class="caller-label" title="当前登录用户"></span>
+      <button id="notify-btn" class="icon-btn notify-btn" title="消息">🔔<span id="notify-badge" class="notify-badge hidden">0</span></button>
+      <button id="review-entry-btn" class="icon-btn" title="提交审核入库">📝</button>
+      <button id="theme-toggle" class="icon-btn" title="切换暗色模式">🌙</button>
+      <button id="settings-btn" class="icon-btn" title="设置">⚙️</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <!-- 消息面板 -->
+  <div id="notify-panel" class="notify-panel hidden">
+    <div class="notify-head">
+      <strong>消息</strong>
+      <button id="notify-read-all" class="link-btn">全部已读</button>
+    </div>
+    <div id="notify-list" class="notify-list"><p class="muted">加载中…</p></div>
+  </div>
+
+  <!-- 登录 -->
+  <div id="login-overlay" class="login-overlay hidden"></div>
+
+  <!-- 详情抽屉 -->
+  <div id="drawer-overlay" class="drawer-overlay hidden"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-header">
+      <h3 id="drawer-title"></h3>
+      <button id="drawer-close" class="icon-btn" title="关闭">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- 设置模态 -->
+  <div id="settings-overlay" class="modal-overlay hidden"></div>
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-header">
+      <h3>⚙️ 设置</h3>
+      <button id="settings-close" class="icon-btn">✕</button>
+    </div>
+    <div id="settings-body" class="modal-body"></div>
+  </div>
+
+  <!-- 提交审核模态 -->
+  <div id="review-overlay" class="modal-overlay hidden"></div>
+  <div id="review-modal" class="modal modal-wide hidden">
+    <div class="modal-header">
+      <h3>📝 提交审核入库</h3>
+      <button id="review-close" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted">粘贴一段经验、代码或问题描述，走「提炼 → 批判 → 落库」链路。审核通过会直接入库，可在下方查看决策链与质量批判。</p>
+      <textarea id="review-text" rows="5" placeholder="例如：Python 如何统计字符串中每个字符的出现次数？" class="review-textarea"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+        <button class="primary-btn" id="review-submit">提交审核</button>
+        <span id="review-spinner" class="muted hidden">审核中（提炼 → 批判 → 落库）…</span>
+      </div>
+      <div id="review-result" class="review-result"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/highlight.min.js"></script>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

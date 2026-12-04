@@ -1,0 +1,26 @@
+user_id: emp_016
+nickname: 郭八
+domain: investment
+role: 量化交易员
+active: true
+expert_topics:
+  - 交易成本分析
+  - 风控止损
+  - 仓位管理
+  - 择时策略框架
+  - 组合优化
+  - 过拟合防范
+representative_track_record:
+  topic: 交易成本分析
+  resolve_rate: 0.75
+  resolved: 6
+  unresolved: 2
+  authority_level: L1
+  note: 把冲击成本、滑点与换手率纳入回测，避免纸面收益被交易成本吞掉
+total_resolved: 22
+total_unresolved: 10
+avg_resolve_rate: 0.69
+influence_score: 0.69
+avatar_description: 一位负责实盘交易与风控落地的交易员，擅长交易成本分析、止损与仓位管理
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

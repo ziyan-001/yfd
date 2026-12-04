@@ -1,0 +1,22 @@
+user_id: emp_007
+nickname: 吴十
+domain: investment
+role: 量化交易员
+active: true
+expert_topics:
+  - 择时策略框架
+  - 仓位管理
+representative_track_record:
+  topic: 仓位管理
+  resolve_rate: 0.75
+  resolved: 3
+  unresolved: 1
+  authority_level: L2
+  note: 解决率最高的公开经验；其「择时策略框架」条目处于 disputed 状态（解决率 45%），与周九形成冲突并列演示
+total_resolved: 7
+total_unresolved: 6
+avg_resolve_rate: 0.54
+influence_score: 0.48
+avatar_description: 一位从事量化交易实践的交易员，关注择时策略框架与仓位管理
+has_private_origin: false
+generated_at: "2026-11-30T00:00:00+08:00"

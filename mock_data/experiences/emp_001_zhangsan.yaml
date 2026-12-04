@@ -1,0 +1,107 @@
+# 张三（emp_001）经历骨架 —— 按周划分
+# 工作日：2026-10-19 ~ 2026-12-03（W43-W49，共 34 天），在职中。
+# 项目：proj_001 交易系统 v2 高可用改造
+
+user_id: emp_001
+name: 张三
+project_id: proj_001
+
+# A 类经验 → 来源日报关联（contributed_date 即 origin_report 日期）
+a_class_links:
+  - { knowledge_id: A_emp001_001, topic: 熔断, contributed_date: 2026-10-20, authority: L1, resolved: 8, unresolved: 2 }
+  - { knowledge_id: A_emp001_002, topic: 连接池, contributed_date: 2026-10-26, authority: L2, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp001_003, topic: 缓存穿透, contributed_date: 2026-10-28, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp001_004, topic: 限流降级, contributed_date: 2026-11-02, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp001_005, topic: 分库分表, contributed_date: 2026-11-04, authority: L2, resolved: 4, unresolved: 2 }
+  - { knowledge_id: A_emp001_006, topic: 幂等与防重, contributed_date: 2026-10-22, authority: L2, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp001_007, topic: 消息队列削峰, contributed_date: 2026-10-29, authority: L2, resolved: 4, unresolved: 1 }
+  - { knowledge_id: A_emp001_008, topic: 灰度发布与回滚, contributed_date: 2026-11-05, authority: L1, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp001_009, topic: 数据库慢查询治理, contributed_date: 2026-10-23, authority: L2, resolved: 5, unresolved: 2 }
+  - { knowledge_id: A_emp001_010, topic: 链路压测与容量评估, contributed_date: 2026-10-26, authority: L2, resolved: 4, unresolved: 1 }
+  - { knowledge_id: A_emp001_011, topic: 分库分表, contributed_date: 2026-11-12, authority: L2, resolved: 5, unresolved: 2 }
+  - { knowledge_id: A_emp001_012, topic: 灰度发布与回滚, contributed_date: 2026-11-19, authority: L2, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp001_013, topic: 限流降级, contributed_date: 2026-11-25, authority: L2, resolved: 4, unresolved: 2 }
+  - { knowledge_id: A_emp001_014, topic: 数据库慢查询治理, contributed_date: 2026-12-02, authority: L2, resolved: 5, unresolved: 2 }
+
+conflicts:
+  - { knowledge_id: A_emp001_001, topic: 熔断, conflicts_with: A_emp002_001, note: 张三推 Sentinel，李四推 Hystrix，结论相悖并列展示 }
+
+weeks:
+  - week: 2026-W43          # 10-19 ~ 10-23
+    phase: 熔断方案选型与线上灰度
+    fragments:
+      - { fragment_id: F_emp001_20261019, date: 2026-10-19, type: text, topic: 熔断, experience_type: decision, summary: 调研 Sentinel 与 Hystrix，结合交易系统 v2 链路特点做选型对比, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp001_20261019_2, date: 2026-10-19, type: text, topic: 熔断, experience_type: decision, summary: 补充容错选型评估维度：故障注入、恢复时延、控制台运维与现有链路兼容性，形成评分表, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261020, date: 2026-10-20, type: screenshot, topic: 熔断, experience_type: result, summary: Sentinel 灰度上线，观察仪表盘熔断触发次数与自动恢复时延；峰值下核心链路保持可用，截图记录触发与恢复指标，作为阈值调优依据, contains_sensitive: false, derived_experience: A_emp001_001, pushed_public: false }
+      - { fragment_id: F_emp001_20261021, date: 2026-10-21, type: text, topic: 熔断, experience_type: reflection, summary: 灰度首周观察，记录误触发与恢复时延的反思, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp001_20261021_2, date: 2026-10-21, type: text, topic: 熔断, experience_type: result, summary: 建立熔断灰度观察指标基线：触发次数、恢复时延、错误率与交易峰值时段分布, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261022_1, date: 2026-10-22, type: text, topic: 幂等与防重, experience_type: decision, summary: 评估订单重复提交治理，确定幂等键与状态机校验方案, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261022_2, date: 2026-10-22, type: text, topic: 幂等与防重, experience_type: result, summary: 幂等改造上线后重复下单拦截生效；以幂等键加状态机校验覆盖下单、撤单与重试链路，整理防重参数与灰度结论, contains_sensitive: false, derived_experience: A_emp001_006, pushed_public: false }
+      - { fragment_id: F_emp001_20261023, date: 2026-10-23, type: text, topic: 连接池, experience_type: pitfall, summary: 排查交易系统 v2 连接池耗尽问题，定位到泄漏点, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261023_2, date: 2026-10-23, type: text, topic: 数据库慢查询治理, experience_type: result, summary: 梳理交易链路慢查询，定位三处缺失索引与一处深分页；补充索引后平均耗时下降约四成, contains_sensitive: false, derived_experience: A_emp001_009, pushed_public: false }
+
+  - week: 2026-W44          # 10-26 ~ 10-30
+    phase: 连接池调优与缓存治理
+    fragments:
+      - { fragment_id: F_emp001_20261026, date: 2026-10-26, type: text, topic: 连接池, experience_type: result, summary: 连接池最大连接数与超时参数调整后压测通过；峰值连接使用率稳定在阈值内，整理参数基线与调优结论, contains_sensitive: false, derived_experience: A_emp001_002, pushed_public: false }
+      - { fragment_id: F_emp001_20261026_2, date: 2026-10-26, type: text, topic: 链路压测与容量评估, experience_type: result, summary: 完成下单与撤单链路压测，覆盖峰值一点五倍流量；定位两处瓶颈并调整线程池与连接池参数，形成容量基线, contains_sensitive: false, derived_experience: A_emp001_010, pushed_public: false }
+      - { fragment_id: F_emp001_20261027, date: 2026-10-27, type: file, topic: 缓存穿透, experience_type: decision, summary: 上传缓存穿透治理方案文档，决定布隆过滤器方案, contains_sensitive: false, derived_experience: null, pushed_public: true }
+      - { fragment_id: F_emp001_20261028, date: 2026-10-28, type: text, topic: 缓存穿透, experience_type: result, summary: 布隆过滤器上线后热点键穿透请求下降约七成；误判率控制在可接受范围，整理参数配置与冷启动预热策略, contains_sensitive: false, derived_experience: A_emp001_003, pushed_public: false }
+      - { fragment_id: F_emp001_20261029_1, date: 2026-10-29, type: text, topic: 消息队列削峰, experience_type: decision, summary: 评估交易峰值消息积压，确定消息队列削峰与死信补偿方案, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261029_2, date: 2026-10-29, type: text, topic: 消息队列削峰, experience_type: result, summary: 消息队列削峰上线后峰值积压明显下降；补充死信补偿与容量评估，整理队列参数与告警阈值, contains_sensitive: false, derived_experience: A_emp001_007, pushed_public: false }
+      - { fragment_id: F_emp001_20261030, date: 2026-10-30, type: text, topic: 连接池, experience_type: reflection, summary: 复盘连接池问题处理流程，记录可复用的排查清单, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261030_2, date: 2026-10-30, type: text, topic: 连接池, experience_type: result, summary: 把连接池排查清单落到监控告警：新增连接使用率、等待时长与泄漏检测三项指标, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W45          # 11-02 ~ 11-06
+    phase: 限流降级与数据层收尾
+    fragments:
+      - { fragment_id: F_emp001_20261102, date: 2026-11-02, type: screenshot, topic: 限流降级, experience_type: result, summary: 限流降级规则在非核心接口上线；截图记录限流命中分布，高峰期未误伤正常请求，整理规则配置与阈值建议, contains_sensitive: false, derived_experience: A_emp001_004, pushed_public: true }
+      - { fragment_id: F_emp001_20261103, date: 2026-11-03, type: text, topic: 分库分表, experience_type: decision, summary: 评估分库分表方案，选定按用户维度分片, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261103_2, date: 2026-11-03, type: text, topic: 分库分表, experience_type: reflection, summary: 复盘分片键选择：用户维度覆盖主要查询，但跨用户批量查询需走异步汇总，评审时要明确边界, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261104, date: 2026-11-04, type: text, topic: 分库分表, experience_type: result, summary: 分库分表方案评审通过；按用户维度分片，明确低峰迁移窗口、双写一致性校验与回滚预案, contains_sensitive: false, derived_experience: A_emp001_005, pushed_public: true }
+      - { fragment_id: F_emp001_20261105_1, date: 2026-11-05, type: text, topic: 灰度发布与回滚, experience_type: decision, summary: 制定交易系统 v2 灰度发布与一键回滚预案，明确观察指标与止损阈值, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261105_2, date: 2026-11-05, type: text, topic: 灰度发布与回滚, experience_type: result, summary: 灰度回滚演练通过；核心链路在五分钟内恢复，明确观察指标与止损阈值，整理发布与回滚操作手册, contains_sensitive: false, derived_experience: A_emp001_008, pushed_public: false }
+      - { fragment_id: F_emp001_20261106, date: 2026-11-06, type: text, topic: 分库分表, experience_type: decision, summary: 确定分库分表迁移窗口与双写切换顺序，明确低峰执行、灰度分批与回滚触发条件, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261106_2, date: 2026-11-06, type: text, topic: 分库分表, experience_type: result, summary: 完成迁移前置检查：核对分片规则与数据量分布，双写校验脚本在小流量环境跑通, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W46          # 11-09 ~ 11-13
+    phase: 分库分表迁移与双写一致性校验
+    fragments:
+      - { fragment_id: F_emp001_20261109, date: 2026-11-09, type: text, topic: 分库分表, experience_type: decision, summary: 设计分库分表迁移脚本与回滚方案，按用户分片分批迁移并保留旧库读路径, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261109_2, date: 2026-11-09, type: text, topic: 分库分表, experience_type: reflection, summary: 复盘迁移风险：跨用户批量查询与二级索引需单独处理，补充分批粒度评估, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261110, date: 2026-11-10, type: text, topic: 分库分表, experience_type: result, summary: 双写一致性校验工具上线，按主键抽样比对旧库与新库，差异记录可追溯到具体分片, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261110_2, date: 2026-11-10, type: text, topic: 分库分表, experience_type: pitfall, summary: 发现少量跨分片事务导致的短时不一致，补充重试与补偿队列, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261111, date: 2026-11-11, type: text, topic: 分库分表, experience_type: reflection, summary: 低峰迁移演练观察同步延迟，峰值写入时延在可接受范围，记录分片热点, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261112, date: 2026-11-12, type: text, topic: 分库分表, experience_type: result, summary: 首轮全量迁移演练通过，抽样差异率低于千分之一，回滚链路可在十分钟内完成, contains_sensitive: false, derived_experience: A_emp001_011, pushed_public: false }
+      - { fragment_id: F_emp001_20261112_2, date: 2026-11-12, type: text, topic: 分库分表, experience_type: result, summary: 补齐迁移后核对清单：行数、主键范围、二级索引与业务抽样四类校验, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261113, date: 2026-11-13, type: text, topic: 分库分表, experience_type: result, summary: 迁移后监控指标与告警上线，覆盖同步延迟、差异行数与分片负载, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W47          # 11-16 ~ 11-20
+    phase: 分批灰度与自动回滚演练
+    fragments:
+      - { fragment_id: F_emp001_20261116, date: 2026-11-16, type: text, topic: 灰度发布与回滚, experience_type: decision, summary: 确定分批灰度策略：按流量比例分五批放量，每批观察错误率与恢复时延, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261117, date: 2026-11-17, type: text, topic: 灰度发布与回滚, experience_type: decision, summary: 设定自动回滚阈值与止损预案，错误率或时延越界自动触发回滚, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261117_2, date: 2026-11-17, type: text, topic: 灰度发布与回滚, experience_type: reflection, summary: 复盘阈值误报风险，增加连续窗口观测避免瞬时抖动触发回滚, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261118, date: 2026-11-18, type: text, topic: 熔断, experience_type: result, summary: 故障注入演练覆盖熔断与限流联动，验证异常实例摘除与流量转移, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261119, date: 2026-11-19, type: text, topic: 灰度发布与回滚, experience_type: result, summary: 分批灰度与自动回滚演练通过，核心链路在五分钟内恢复，观测指标无越界, contains_sensitive: false, derived_experience: A_emp001_012, pushed_public: false }
+      - { fragment_id: F_emp001_20261120, date: 2026-11-20, type: text, topic: 灰度发布与回滚, experience_type: result, summary: 容错演练复盘，补充值班手册与回滚操作步骤，明确升级路径, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W48          # 11-23 ~ 11-27
+    phase: 峰值保障与降级预案
+    fragments:
+      - { fragment_id: F_emp001_20261123, date: 2026-11-23, type: text, topic: 限流降级, experience_type: decision, summary: 梳理交易峰值时段，确定非核心接口降级顺序与恢复条件, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261124, date: 2026-11-24, type: text, topic: 限流降级, experience_type: decision, summary: 按业务域拆分线程池并隔离热点接口，避免单接口耗尽影响下单主链路, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261125, date: 2026-11-25, type: text, topic: 限流降级, experience_type: result, summary: 限流与降级联动上线，热点接口隔离生效，峰值下核心链路保持稳定, contains_sensitive: false, derived_experience: A_emp001_013, pushed_public: false }
+      - { fragment_id: F_emp001_20261125_2, date: 2026-11-25, type: text, topic: 限流降级, experience_type: result, summary: 补充降级开关演练：手动降级与自动恢复均按预期执行, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261126, date: 2026-11-26, type: text, topic: 链路压测与容量评估, experience_type: result, summary: 峰值压测复盘，核心接口容量余量约三成，定位两处线程池等待偏高, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261127, date: 2026-11-27, type: text, topic: 限流降级, experience_type: reflection, summary: 值班演练与告警降噪：合并重复告警，保留关键阈值通知, contains_sensitive: false, derived_experience: null, pushed_public: false }
+
+  - week: 2026-W49          # 11-30 ~ 12-03
+    phase: 慢查询治理与阶段收尾
+    fragments:
+      - { fragment_id: F_emp001_20261130, date: 2026-11-30, type: text, topic: 数据库慢查询治理, experience_type: decision, summary: 梳理迁移后的慢查询，决定改写深分页并对高频过滤字段补组合索引, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261201, date: 2026-12-01, type: text, topic: 数据库慢查询治理, experience_type: result, summary: 深分页改写上线，列表查询平均耗时下降约四成, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261201_2, date: 2026-12-01, type: text, topic: 数据库慢查询治理, experience_type: result, summary: 补组合索引后扫描行数明显下降，回滚脚本与执行计划归档, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261202, date: 2026-12-02, type: text, topic: 数据库慢查询治理, experience_type: result, summary: 慢查询治理复盘，形成索引评审规范与慢查询周报机制, contains_sensitive: false, derived_experience: A_emp001_014, pushed_public: false }
+      - { fragment_id: F_emp001_20261203, date: 2026-12-03, type: text, topic: 灰度发布与回滚, experience_type: reflection, summary: 阶段总结：容错、迁移、灰度与降级改造清单完成，梳理后续观察项, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp001_20261203_2, date: 2026-12-03, type: text, topic: 链路压测与容量评估, experience_type: result, summary: 整理交易系统 v2 高可用改造的阶段结论与容量基线，作为后续迭代输入, contains_sensitive: false, derived_experience: null, pushed_public: false }

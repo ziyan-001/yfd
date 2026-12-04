@@ -1,0 +1,429 @@
+# 郑十一（emp_008）日报 —— 覆盖全部在职工作日
+# 弧线：回测数据清洗方案 → 数据质量校验 → 多源数据对齐 → 管线性能优化 → 数据血缘 → 月度复盘；
+#       含选股策略相关敏感内容，位于 B 类日报正文，对应 A 类「回测数据清洗」origin 私密，演示投资域脱敏溯源。
+# 每条 summary 50-150 字。
+
+user_id: emp_008
+name: 郑十一
+employment: { start_date: 2026-10-19, end_date: 2026-11-27, workdays: 30 }
+
+daily_reports:
+  - report_id: DR_emp008_20261019
+    date: 2026-10-19
+    fragments: [F_emp008_20261019]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_data_cleaning]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：调研各数据源质量，制定清洗规则与异常值处理方案。
+      **关键动作与结果**：覆盖行情、基本面两类数据，明确缺失填补、异常值判定、重复记录去重三类规则，方案已发团队评审。
+      **风险与下一步**：不同数据源的异常值阈值需分别设定，统一阈值会误伤正常波动，需按源校准。
+    status: confirmed
+    created_at: 2026-10-19 18:00:00
+    confirmed_at: 2026-10-19 18:30:00
+
+  - report_id: DR_emp008_20261020
+    date: 2026-10-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与研究团队对齐回测所需的数据字段、更新频率与历史覆盖区间。
+      **关键动作与结果**：逐字段确认复权价、停牌标记、成交额等口径，排定各数据源的接入优先级，接入计划同步各数据源负责人。
+      **风险与下一步**：历史覆盖区间缺口较大，部分源无法回溯到十年前，需评估补数成本后再对研究团队承诺。
+    status: confirmed
+    created_at: 2026-10-20 18:00:00
+    confirmed_at: 2026-10-20 18:30:00
+
+  - report_id: DR_emp008_20261021
+    date: 2026-10-21
+    fragments: [F_emp008_20261021]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：排查某选股策略原始数据的缺失情况，定位断更源头。
+      **关键动作与结果**：对照交易日历发现上游数据源在三个交易日断更，截图留证并通知数据方补数，跟进回填进度。
+      **风险与下一步**：断更可能重复发生，需加断更检测与自动补数机制，不能每次靠人工发现。
+    status: confirmed
+    created_at: 2026-10-21 18:00:00
+    confirmed_at: 2026-10-21 18:30:00
+
+  - report_id: DR_emp008_20261022
+    date: 2026-10-22
+    fragments: [F_emp008_20261022]
+    derived_experiences: [A_emp008_001]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：跑通清洗管线，完成多源数据去重与异常值处理。
+      **关键动作与结果**：管线覆盖加载、校验、清洗、入库四步，清洗规则与异常值处理方案整理归档；涉及选股策略的字段在对外公开时统一脱敏。
+      **风险与下一步**：脱敏规则需覆盖后续新增字段，否则公开时可能泄漏敏感信息，需在字段上线流程中强制检查。
+    status: confirmed
+    created_at: 2026-10-22 18:00:00
+    confirmed_at: 2026-10-22 18:30:00
+
+  - report_id: DR_emp008_20261023
+    date: 2026-10-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：补全一段历史缺失的行情数据，保证回测连续。
+      **关键动作与结果**：交叉校验两个数据源的一致性，差异在阈值内后入库，并标记数据来源与置信度供后续溯源。
+      **风险与下一步**：两源都缺失的区间无法交叉校验，需引入第三源或标注低置信，避免静默引入错误数据。
+    status: confirmed
+    created_at: 2026-10-23 18:00:00
+    confirmed_at: 2026-10-23 18:30:00
+
+  - report_id: DR_emp008_20261026
+    date: 2026-10-26
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：评估数据中台的存储方案，确定冷热分层架构。
+      **关键动作与结果**：按访问频率划分冷热数据，确定各数据类别的保留周期与迁移策略，输出选型建议供评审。
+      **风险与下一步**：历史数据冷存后查询变慢，需评估回测的随机访问需求，否则会拖慢研究效率。
+    status: confirmed
+    created_at: 2026-10-26 18:00:00
+    confirmed_at: 2026-10-26 18:30:00
+
+  - report_id: DR_emp008_20261027
+    date: 2026-10-27
+    fragments: [F_emp008_20261027]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_data_cleaning]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：设计数据质量校验规则，覆盖多维质量指标。
+      **关键动作与结果**：规则覆盖完整性、一致性与及时性三类指标，明确各指标的计算方式与告警阈值；比对公开的数据质量实践，规则提交评审待上线。
+      **风险与下一步**：阈值过严会产生大量误报，需先用历史数据回放校准，找到误报与漏报的平衡点。
+    status: confirmed
+    created_at: 2026-10-27 18:00:00
+    confirmed_at: 2026-10-27 18:30:00
+
+  - report_id: DR_emp008_20261028
+    date: 2026-10-28
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：修复复权处理脚本的边界 bug，保证价格序列连续。
+      **关键动作与结果**：定位到除权除息日因子计算边界错误导致数据跳变，修正后回归价格序列连续无异常，补充回归用例到测试集。
+      **风险与下一步**：同类边界条件如停牌复牌、拆分合并需一并排查，避免只修一处留下隐患。
+    status: confirmed
+    created_at: 2026-10-28 18:00:00
+    confirmed_at: 2026-10-28 18:30:00
+
+  - report_id: DR_emp008_20261029
+    date: 2026-10-29
+    fragments: [F_emp008_20261029]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：数据质量校验规则上线，拦截脏数据流入回测库。
+      **关键动作与结果**：上线后拦截多批缺失与异常值数据，抽查确认脏数据未流入回测库，连续观察两日运行稳定，拦截统计已纳入质量日报。
+      **风险与下一步**：拦截率偏高说明上游质量问题严重，需推动数据方源头治理，否则只能在下游不断打补丁。
+    status: confirmed
+    created_at: 2026-10-29 18:00:00
+    confirmed_at: 2026-10-29 18:30:00
+
+  - report_id: DR_emp008_20261030
+    date: 2026-10-30
+    fragments: [F_emp008_20261030]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：输出数据质量日报模板，实现质量可视化。
+      **关键动作与结果**：每日自动生成完整性、及时性质量概览并推送研究团队，模板部署后连续运行多日无异常。
+      **风险与下一步**：日报只做概览，深层一致性问题需另设专项校验，避免质量盲区被概览掩盖。
+    status: confirmed
+    created_at: 2026-10-30 18:00:00
+    confirmed_at: 2026-10-30 18:30:00
+
+  - report_id: DR_emp008_20261102
+    date: 2026-11-02
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：优化数据同步任务的调度时间，降低对交易库的压力。
+      **关键动作与结果**：把同步任务错开盘后高峰，观察同步延迟与交易库查询压力均下降，延迟下降数据已记录到月报。
+      **风险与下一步**：错峰后数据可用时间推迟，需与研究团队确认可接受的时点，避免影响早盘研究。
+    status: confirmed
+    created_at: 2026-11-02 18:00:00
+    confirmed_at: 2026-11-02 18:30:00
+
+  - report_id: DR_emp008_20261103
+    date: 2026-11-03
+    fragments: [F_emp008_20261103]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_data_cleaning]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：排查多源数据时间戳不一致导致的回测偏差。
+      **关键动作与结果**：定位到时区混用与撮合时间口径不一致两种问题，比对公开资料确认统一规范，规范同步各数据源执行。
+      **风险与下一步**：存量数据需按新规范回溯转换，转换脚本要灰度验证，否则可能引入新的偏差。
+    status: confirmed
+    created_at: 2026-11-03 18:00:00
+    confirmed_at: 2026-11-03 18:30:00
+
+  - report_id: DR_emp008_20261104
+    date: 2026-11-04
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：修正时间戳对齐逻辑，验证对回测结果的影响。
+      **关键动作与结果**：修正后回测结果与之前出现可复现差异，逐策略比对差异幅度，通知研究团队重跑相关策略验证。
+      **风险与下一步**：差异影响历史结论，需逐策略确认是否推翻原有判断，不能默认新结果一定更对。
+    status: confirmed
+    created_at: 2026-11-04 18:00:00
+    confirmed_at: 2026-11-04 18:30:00
+
+  - report_id: DR_emp008_20261105
+    date: 2026-11-05
+    fragments: [F_emp008_20261105]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：完成多源数据对齐方案并上线，保证回测可复现。
+      **关键动作与结果**：统一时区、撮合时间与复权口径后，多次回测结果可稳定复现，确认数据一致性达标，结论文档归档并同步研究团队。
+      **风险与下一步**：覆盖率仍限于核心表，非核心表需逐步纳入，未覆盖部分的结果仍需谨慎使用。
+    status: confirmed
+    created_at: 2026-11-05 18:00:00
+    confirmed_at: 2026-11-05 18:30:00
+
+  - report_id: DR_emp008_20261106
+    date: 2026-11-06
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：配合合规核对回测数据使用的授权范围与来源许可。
+      **关键动作与结果**：逐源核对数据许可类型、授权范围与使用限制，确认各数据源均在合规授权范围内使用，核对结论归档供审计查阅。
+      **风险与下一步**：部分源许可即将到期，需提前续约，避免研究中途断供影响回测连续性。
+    status: confirmed
+    created_at: 2026-11-06 18:00:00
+    confirmed_at: 2026-11-06 18:30:00
+
+  - report_id: DR_emp008_20261109
+    date: 2026-11-09
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：梳理数据管线的监控告警规则，覆盖关键失败场景。
+      **关键动作与结果**：告警覆盖任务延迟、失败率与数据量异常三类，设定分级阈值，规则上线并接入值班群通知。
+      **风险与下一步**：数据告警与交易时段告警混流，需分级避免噪音淹没关键信息。
+    status: confirmed
+    created_at: 2026-11-09 18:00:00
+    confirmed_at: 2026-11-09 18:30:00
+
+  - report_id: DR_emp008_20261110
+    date: 2026-11-10
+    fragments: [F_emp008_20261110]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_data_cleaning]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：优化清洗管线吞吐，应对历史数据回灌压力。
+      **关键动作与结果**：引入按日期分区的并行处理，把单日任务拆成可并行的分区；比对公开数据工程资料，方案压测通过待上线。
+      **风险与下一步**：并行会放大下游写入压力，需同步评估存储承载，避免管线提速后打爆数据库。
+    status: confirmed
+    created_at: 2026-11-10 18:00:00
+    confirmed_at: 2026-11-10 18:30:00
+
+  - report_id: DR_emp008_20261111
+    date: 2026-11-11
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：修复并行处理导致的数据顺序错乱问题。
+      **关键动作与结果**：加分区键与排序字段，保证同一标的数据按时间有序落库，修复部署并通过全量回归。
+      **风险与下一步**：排序键设计对时序数据敏感，需补充乱序到达的测试用例，确保极端输入下仍有序。
+    status: confirmed
+    created_at: 2026-11-11 18:00:00
+    confirmed_at: 2026-11-11 18:30:00
+
+  - report_id: DR_emp008_20261112
+    date: 2026-11-12
+    fragments: [F_emp008_20261112]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：截图记录管线优化前后的耗时对比，量化优化收益。
+      **关键动作与结果**：全量回灌由 6 小时降至 1.5 小时，确认吞吐满足回灌需求，对比数据归档到项目文档。
+      **风险与下一步**：增量任务的收益未验证，需单独观测日常调度耗时，避免只优化了回灌场景。
+    status: confirmed
+    created_at: 2026-11-12 18:00:00
+    confirmed_at: 2026-11-12 18:30:00
+
+  - report_id: DR_emp008_20261113
+    date: 2026-11-13
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理本周数据管线运行情况，输出团队周报。
+      **关键动作与结果**：汇总同步延迟、失败率与质量拦截量，输出给团队周会同步，并更新数据质量看板供日常查阅。
+      **风险与下一步**：失败率集中在个别源，需与数据方定位根因，否则会持续产生重复告警。
+    status: confirmed
+    created_at: 2026-11-13 18:00:00
+    confirmed_at: 2026-11-13 18:30:00
+
+  - report_id: DR_emp008_20261116
+    date: 2026-11-16
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：调研数据血缘工具，评估引入可行性。
+      **关键动作与结果**：评估引入成本、与现有数据中台的兼容性及预期收益，输出选型对比初稿并发团队征求意见。
+      **风险与下一步**：血缘采集对管线有性能开销，需先做小范围试点，验证对调度时长的影响。
+    status: confirmed
+    created_at: 2026-11-16 18:00:00
+    confirmed_at: 2026-11-16 18:30:00
+
+  - report_id: DR_emp008_20261117
+    date: 2026-11-17
+    fragments: [F_emp008_20261117]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：建立数据血缘记录，支持问题数据回溯。
+      **关键动作与结果**：记录每个数据表的上游来源、处理节点与产出时间，支持问题数据回溯到原始来源与各处理节点，已覆盖核心回测数据表。
+      **风险与下一步**：血缘元数据需随管线变更同步维护，否则会失真，需在发布流程中加入血缘更新检查。
+    status: confirmed
+    created_at: 2026-11-17 18:00:00
+    confirmed_at: 2026-11-17 18:30:00
+
+  - report_id: DR_emp008_20261118
+    date: 2026-11-18
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：协助研究团队排查策略回测异常，定位数据源头。
+      **关键动作与结果**：经血缘链路逐层回溯，定位到某上游源数据错误，推动数据方修复并补数，修复后回归通过。
+      **风险与下一步**：上游修复的时效不可控，需建立数据方 SLA 与升级机制，避免研究被长期阻塞。
+    status: confirmed
+    created_at: 2026-11-18 18:00:00
+    confirmed_at: 2026-11-18 18:30:00
+
+  - report_id: DR_emp008_20261119
+    date: 2026-11-19
+    fragments: [F_emp008_20261119]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_data_cleaning]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：反思数据质量对回测结论可信度的影响。
+      **关键动作与结果**：复盘多起回测异常，强调先验数据校验的必要性，形成质量门禁要求并纳入流程规范；比对公开资料补充检查项。
+      **风险与下一步**：门禁会拖慢研究节奏，需在关键节点而非全流程设卡，平衡质量与效率。
+    status: confirmed
+    created_at: 2026-11-19 18:00:00
+    confirmed_at: 2026-11-19 18:30:00
+
+  - report_id: DR_emp008_20261120
+    date: 2026-11-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理数据月报素材，汇总本月数据工作产出。
+      **关键动作与结果**：汇总数据质量指标、管线运行情况与待改进项，提交月度复盘会议。
+      **风险与下一步**：质量指标缺乏与回测收益的关联分析，需补充影响量化，才能说明数据工作的业务价值。
+    status: confirmed
+    created_at: 2026-11-20 18:00:00
+    confirmed_at: 2026-11-20 18:30:00
+
+  - report_id: DR_emp008_20261123
+    date: 2026-11-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：参加月度复盘，汇报回测数据管线建设进展。
+      **关键动作与结果**：汇报管线建设、质量收益与下月数据覆盖扩展计划，评审通过并明确下月试点数据源清单。
+      **风险与下一步**：新增数据源接入成本差异大，需按优先级分批接入，避免一次性铺开导致质量失控。
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp008_20261124
+    date: 2026-11-24
+    fragments: [F_emp008_20261124]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘本月数据管线运行质量与脱敏合规情况。
+      **关键动作与结果**：核对敏感标识在采集、清洗、存储全链路的保留与传递，确认可溯源且未发现泄漏。
+      **风险与下一步**：脱敏字段清单需随策略迭代更新，避免新字段漏标导致敏感信息外泄。
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp008_20261125
+    date: 2026-11-25
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与数据中台团队对接数据目录，推进统一管理。
+      **关键动作与结果**：推进回测数据纳入统一资产盘点与权限管理体系，明确下周完成接入的节点与责任人。
+      **风险与下一步**：权限收敛可能影响现有研究流程，需提前通知并准备临时授权方案。
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp008_20261126
+    date: 2026-11-26
+    fragments: [F_emp008_20261126]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理下月数据覆盖范围扩展计划。
+      **关键动作与结果**：拟新增另类数据源与高频数据，评估接入成本、质量要求与存储压力，形成文档供下月评审。
+      **风险与下一步**：高频数据存储与计算成本高，需先测算投入产出，避免为低频使用场景付出高频成本。
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp008_20261127
+    date: 2026-11-27
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：月度收尾，归档本月数据质量报告与血缘记录。
+      **关键动作与结果**：更新管线元数据与数据保留策略，排定下月数据覆盖扩展的接入顺序与责任人。
+      **风险与下一步**：保留策略与合规要求需对齐，删除前要确认审计留存期，避免误删被审计追责。
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00

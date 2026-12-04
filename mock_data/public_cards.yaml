@@ -1,0 +1,121 @@
+# 公开 A 类经验卡片注册表（冷启动种子引用）
+# 用途：为日报 pushed_public_refs 提供可引用的公开卡片 id；卡片正文与 meta 治理字段
+#       随后续爬取解析任务由 LLM 提炼生成并固化，此处仅登记 id 与归类，保证推送链路可追溯。
+# 约定：knowledge_id 沿用 冷启动数据方案.md §五 prelinks 的 crawl: 前缀；
+#       正式入库时以 knowledge_id 为幂等键，正文来源见 source_url。
+# 合规：全部为公开资料，标注「公开资料 · 非公司内部产出」；金融类仅存方法论框架。
+
+public_cards:
+  # ── IT 域 ──
+  - knowledge_id: "crawl:meituan_fault_tolerant"
+    topic: 服务容错
+    domain: it
+    authority_level: L0
+    source_domain: tech.meituan.com
+    source_url: https://tech.meituan.com/
+    note: 美团技术团队，覆盖熔断、降级、隔离等高可用实践
+
+  - knowledge_id: "crawl:aliyun_rate_limit"
+    topic: 限流降级
+    domain: it
+    authority_level: L0
+    source_domain: developer.aliyun.com
+    source_url: https://help.aliyun.com/zh/ahas/llms.txt
+    note: 阿里云应用高可用服务 AHAS，限流与降级官方文档
+
+  - knowledge_id: "crawl:aliyun_cache"
+    topic: 缓存穿透
+    domain: it
+    authority_level: L0
+    source_domain: developer.aliyun.com
+    source_url: https://help.aliyun.com/zh/redis/llms.txt
+    note: 阿里云 Tair/Redis，缓存穿透与击穿治理
+
+  - knowledge_id: "crawl:aliyun_sharding"
+    topic: 分库分表
+    domain: it
+    authority_level: L0
+    source_domain: developer.aliyun.com
+    source_url: https://help.aliyun.com/zh/rds/llms.txt
+    note: 阿里云 RDS，分库分表选型与实践
+
+  - knowledge_id: "crawl:aliyun_logging"
+    topic: 日志规范
+    domain: it
+    authority_level: L0
+    source_domain: developer.aliyun.com
+    source_url: https://developer.aliyun.com/
+    note: 阿里云日志服务 SLS，日志采集与脱敏规范
+
+  - knowledge_id: "crawl:cnblogs_fe_build"
+    topic: 构建提速
+    domain: it
+    authority_level: L2
+    source_domain: www.cnblogs.com
+    source_url: https://www.cnblogs.com/
+    note: 博客园综合技术博客，前端构建与工程化优化
+
+  - knowledge_id: "crawl:cnblogs_micro_frontend"
+    topic: 微前端
+    domain: it
+    authority_level: L2
+    source_domain: www.cnblogs.com
+    source_url: https://www.cnblogs.com/
+    note: 博客园综合技术博客，微前端拆分与样式隔离
+
+  - knowledge_id: "crawl:cnblogs_first_screen"
+    topic: 首屏性能
+    domain: it
+    authority_level: L2
+    source_domain: www.cnblogs.com
+    source_url: https://www.cnblogs.com/
+    note: 博客园综合技术博客，首屏加载与按需加载优化
+
+  - knowledge_id: "crawl:so_backend"
+    topic: 后端服务
+    domain: it
+    authority_level: L2
+    source_domain: stackoverflow.com
+    source_url: https://stackoverflow.com/
+    note: Stack Overflow 高票问答，后端服务常见问题排查
+
+  # ── 投资域 ──
+  - knowledge_id: "crawl:backtrader_docs"
+    topic: 回测框架
+    domain: investment
+    authority_level: L0
+    source_domain: backtrader.readthedocs.io
+    source_url: https://backtrader.readthedocs.io/
+    note: backtrader 官方文档，回测框架与策略过拟合防范
+
+  - knowledge_id: "crawl:vnpy_docs"
+    topic: 回测框架
+    domain: investment
+    authority_level: L0
+    source_domain: www.vnpy.com
+    source_url: https://www.vnpy.com/
+    note: vn.py 官方文档，量化框架与择时策略实现
+
+  - knowledge_id: "crawl:se_quant_factor"
+    topic: 因子有效性检验
+    domain: investment
+    authority_level: L2
+    source_domain: quant.stackexchange.com
+    source_url: https://quant.stackexchange.com/
+    note: Quantitative Finance Stack Exchange，因子检验与统计方法
+
+  - knowledge_id: "crawl:se_position"
+    topic: 仓位管理
+    domain: investment
+    authority_level: L2
+    source_domain: quant.stackexchange.com
+    source_url: https://quant.stackexchange.com/
+    note: Quantitative Finance Stack Exchange，仓位与风险管理
+
+  - knowledge_id: "crawl:se_data_cleaning"
+    topic: 回测数据清洗
+    domain: investment
+    authority_level: L2
+    source_domain: quant.stackexchange.com
+    source_url: https://quant.stackexchange.com/
+    note: Quantitative Finance Stack Exchange，回测数据清洗与质量校验

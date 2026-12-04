@@ -1,0 +1,23 @@
+user_id: emp_002
+nickname: 李四
+domain: it
+role: 后端中级
+active: true
+expert_topics:
+  - 熔断
+  - 线程池隔离
+  - 服务降级
+representative_track_record:
+  topic: 线程池隔离
+  resolve_rate: 0.80
+  resolved: 4
+  unresolved: 1
+  authority_level: L2
+  note: 解决率最高的公开经验；其「熔断」条目处于 disputed 状态用于冲突并列演示
+total_resolved: 9
+total_unresolved: 6
+avg_resolve_rate: 0.60
+influence_score: 0.55
+avatar_description: 一位聚焦微服务容错治理的后端工程师，关注线程池隔离与服务降级实践
+has_private_origin: false
+generated_at: "2026-11-30T00:00:00+08:00"

@@ -1,0 +1,28 @@
+# 郭八（emp_016）经历骨架 —— 多因子组合与实盘风控 proj_013
+user_id: emp_016
+name: 郭八
+project_id: proj_013
+
+a_class_links:
+  - { knowledge_id: A_emp016_001, topic: 交易成本分析, contributed_date: 2026-11-23, authority: L1, resolved: 6, unresolved: 2 }
+  - { knowledge_id: A_emp016_002, topic: 风控止损, contributed_date: 2026-11-23, authority: L2, resolved: 5, unresolved: 1 }
+  - { knowledge_id: A_emp016_003, topic: 仓位管理, contributed_date: 2026-11-24, authority: L2, resolved: 4, unresolved: 2 }
+  - { knowledge_id: A_emp016_004, topic: 择时策略框架, contributed_date: 2026-11-25, authority: L2, resolved: 3, unresolved: 1 }
+  - { knowledge_id: A_emp016_005, topic: 组合优化, contributed_date: 2026-11-26, authority: L2, resolved: 2, unresolved: 2 }
+  - { knowledge_id: A_emp016_006, topic: 过拟合防范, contributed_date: 2026-11-27, authority: L3, resolved: 0, unresolved: 0 }
+
+conflicts:
+  - { knowledge_id: A_emp016_004, topic: 择时策略框架, conflicts_with: A_emp007_001, note: 郭八主张用波动率目标动态控制择时敞口，吴十坚持固定仓位阶梯，结论相悖并列展示 }
+
+weeks:
+  - week: 2026-W48
+    phase: 实盘交易成本与风控落地
+    fragments:
+      - { fragment_id: F_emp016_20261123_1, date: 2026-11-23, type: text, topic: 交易成本分析, experience_type: decision, summary: 建立交易成本看板：按策略统计佣金、滑点与冲击成本，超过收益三成即触发降频评估, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp016_20261123_2, date: 2026-11-23, type: text, topic: 交易成本分析, experience_type: result, summary: 成本看板上线后发现高频小单策略成本吞噬收益，改为合并下单并提高单笔金额，净收益转正, contains_sensitive: false, derived_experience: A_emp016_001, pushed_public: true }
+      - { fragment_id: F_emp016_20261123_3, date: 2026-11-23, type: text, topic: 风控止损, experience_type: result, summary: 实盘增加单票与组合双层止损，触发后进入冷却期并禁止立即反向加仓，避免情绪化交易, contains_sensitive: false, derived_experience: A_emp016_002, pushed_public: false }
+      - { fragment_id: F_emp016_20261124, date: 2026-11-24, type: text, topic: 仓位管理, experience_type: result, summary: 仓位按波动率目标动态调整，波动升高自动降杠杆，组合日内回撤控制在预设范围内, contains_sensitive: false, derived_experience: A_emp016_003, pushed_public: false }
+      - { fragment_id: F_emp016_20261125, date: 2026-11-25, type: text, topic: 择时策略框架, experience_type: result, summary: 择时框架改为波动率目标加趋势过滤，降低震荡市频繁调仓，换手率下降三成, contains_sensitive: false, derived_experience: A_emp016_004, pushed_public: true }
+      - { fragment_id: F_emp016_20261126, date: 2026-11-26, type: text, topic: 组合优化, experience_type: result, summary: 组合优化引入换手率惩罚项，在收益与交易成本间取平衡，回测净值曲线更平滑, contains_sensitive: false, derived_experience: A_emp016_005, pushed_public: false }
+      - { fragment_id: F_emp016_20261127_1, date: 2026-11-27, type: text, topic: 过拟合防范, experience_type: result, summary: 对实盘策略做滚动前推检验，剔除仅在特定区间有效的参数组合，上线后表现与回测偏差收窄, contains_sensitive: false, derived_experience: A_emp016_006, pushed_public: false }
+      - { fragment_id: F_emp016_20261127_2, date: 2026-11-27, type: text, topic: 择时策略框架, experience_type: reflection, summary: 复盘择时分歧：固定仓位阶梯简单可控，波动率目标更适应极端行情，需按资金属性选择, contains_sensitive: false, derived_experience: null, pushed_public: false }

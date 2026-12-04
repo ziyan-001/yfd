@@ -1,0 +1,26 @@
+user_id: emp_014
+nickname: 朱六
+domain: it
+role: 基础设施工程师
+active: true
+expert_topics:
+  - K8s排障
+  - 容器化部署
+  - 配置中心
+  - 服务注册与发现
+  - 告警治理
+  - 日志规范
+representative_track_record:
+  topic: K8s排障
+  resolve_rate: 0.71
+  resolved: 5
+  unresolved: 2
+  authority_level: L2
+  note: 从事件时间线反推调度失败与探针误杀，形成排障检查表
+total_resolved: 27
+total_unresolved: 9
+avg_resolve_rate: 0.76
+influence_score: 0.76
+avatar_description: 一位专注基础设施与配置治理的工程师，关注 K8s 稳定性、配置中心与日志规范
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

@@ -1,0 +1,25 @@
+# 朱六（emp_014）经历骨架 —— 云原生基础设施与安全 proj_012
+user_id: emp_014
+name: 朱六
+project_id: proj_012
+
+a_class_links:
+  - { knowledge_id: A_emp014_001, topic: K8s排障, contributed_date: 2026-11-23, authority: L2, resolved: 5, unresolved: 2 }
+  - { knowledge_id: A_emp014_002, topic: 容器化部署, contributed_date: 2026-11-23, authority: L2, resolved: 4, unresolved: 1 }
+  - { knowledge_id: A_emp014_003, topic: 配置中心, contributed_date: 2026-11-24, authority: L2, resolved: 3, unresolved: 2 }
+  - { knowledge_id: A_emp014_004, topic: 服务注册与发现, contributed_date: 2026-11-25, authority: L2, resolved: 2, unresolved: 1 }
+  - { knowledge_id: A_emp014_005, topic: 告警治理, contributed_date: 2026-11-26, authority: L2, resolved: 2, unresolved: 2 }
+  - { knowledge_id: A_emp014_006, topic: 日志规范, contributed_date: 2026-11-27, authority: L2, resolved: 4, unresolved: 1 }
+
+weeks:
+  - week: 2026-W48
+    phase: K8s 稳定性与配置治理
+    fragments:
+      - { fragment_id: F_emp014_20261123_1, date: 2026-11-23, type: text, topic: K8s排障, experience_type: decision, summary: 建立排障检查表：先看调度事件与探针状态，再查资源配额与节点压力，最后看应用日志, contains_sensitive: false, derived_experience: null, pushed_public: false }
+      - { fragment_id: F_emp014_20261123_2, date: 2026-11-23, type: text, topic: K8s排障, experience_type: result, summary: 按检查表定位批量 Pod 驱逐：节点磁盘压力触发驱逐，清理镜像缓存并加磁盘水位告警后恢复, contains_sensitive: false, derived_experience: A_emp014_001, pushed_public: true }
+      - { fragment_id: F_emp014_20261123_3, date: 2026-11-23, type: text, topic: 容器化部署, experience_type: result, summary: 为批处理任务补资源请求与限制，设置完成即退出策略，避免长期占用节点资源, contains_sensitive: false, derived_experience: A_emp014_002, pushed_public: false }
+      - { fragment_id: F_emp014_20261124, date: 2026-11-24, type: text, topic: 配置中心, experience_type: result, summary: 配置按环境与命名空间隔离，变更走审批并保留版本，回滚时按版本号一键恢复, contains_sensitive: false, derived_experience: A_emp014_003, pushed_public: false }
+      - { fragment_id: F_emp014_20261125, date: 2026-11-25, type: text, topic: 服务注册与发现, experience_type: result, summary: 服务实例注册补充元数据标签，网关按标签路由灰度流量，避免误把流量打到旧版本, contains_sensitive: false, derived_experience: A_emp014_004, pushed_public: false }
+      - { fragment_id: F_emp014_20261126, date: 2026-11-26, type: text, topic: 告警治理, experience_type: result, summary: 告警按服务与严重级别收敛，新增静默窗口与聚合规则，值班打扰次数明显下降, contains_sensitive: false, derived_experience: A_emp014_005, pushed_public: false }
+      - { fragment_id: F_emp014_20261127_1, date: 2026-11-27, type: text, topic: 日志规范, experience_type: result, summary: 统一日志字段与级别，错误日志强制带链路 ID 与业务单号，排障检索时间缩短一半, contains_sensitive: false, derived_experience: A_emp014_006, pushed_public: true }
+      - { fragment_id: F_emp014_20261127_2, date: 2026-11-27, type: text, topic: 告警治理, experience_type: reflection, summary: 复盘告警治理：阈值告警适合容量问题，异常检测更适合突发流量，两者要分工, contains_sensitive: false, derived_experience: null, pushed_public: false }

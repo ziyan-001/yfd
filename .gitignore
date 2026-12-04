@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地模型与大量抓取素材
+models/
+crawler_qa/assets/
+crawler_qa/raw/
+crawler_qa/_seen_urls.txt
+crawler_qa/_seen_hashes.txt
+
+# 运行数据与备份
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.bak
+*.bak
+*.bak_*
+fragments_smoke.db
+
+# 本地密钥与状态
+.kb_master.key
+.report_auto_state.json
+
+# 日志与截图
+*.log
+.screenshots/
+video/
+capture/data/
+
+# 系统文件
+.DS_Store
+Thumbs.db

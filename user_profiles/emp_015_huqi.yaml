@@ -1,0 +1,26 @@
+user_id: emp_015
+nickname: 胡七
+domain: investment
+role: 量化研究员
+active: true
+expert_topics:
+  - 过拟合防范
+  - 组合优化
+  - 因子有效性检验
+  - 回测框架选型
+  - 交易成本分析
+  - 风控止损
+representative_track_record:
+  topic: 过拟合防范
+  resolve_rate: 0.78
+  resolved: 7
+  unresolved: 2
+  authority_level: L1
+  note: 用样本外 + 滚动窗口 + 多重检验校正守住因子挖掘的过拟合红线
+total_resolved: 25
+total_unresolved: 9
+avg_resolve_rate: 0.74
+influence_score: 0.75
+avatar_description: 一位专注多因子研究与组合构建的研究员，擅长过拟合防范、因子检验与组合优化
+has_private_origin: false
+generated_at: "2026-12-03T00:00:00+08:00"

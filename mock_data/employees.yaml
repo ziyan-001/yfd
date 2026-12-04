@@ -1,0 +1,373 @@
+# 16 名 mock 员工基础信息
+# 对齐 数据模型与字段定义.md 第三章；domain 由 department 经 schema.department_domain_map 映射。
+# stats 与 user_profiles 画像统计一致，来自各员工 A 类贡献聚合。
+# expert_consent：专家地图授权（仅首次建档生效，已有画像以本人设置为准）。
+
+employees:
+  - user_id: emp_001
+    name: 张三
+    department: 后端技术部
+    domain: it
+    role_direction: 后端
+    avatar: 一位深耕服务端高可用架构的后端工程师，擅长熔断、连接池、限流、幂等、消息队列与性能治理
+    stats:
+      total_contributions: 14
+      avg_solved_rate: 0.75
+      best_record: 熔断 解决率 80%（已解决 8 / 未解决 2），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_002
+    name: 李四
+    department: 后端技术部
+    domain: it
+    role_direction: 后端
+    avatar: 一位聚焦微服务容错治理的后端工程师，关注线程池隔离与服务降级实践
+    stats:
+      total_contributions: 3
+      avg_solved_rate: 0.60
+      best_record: 线程池隔离 解决率 80%（已解决 4 / 未解决 1），L2
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-11-27
+      workdays: 30
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_003
+    name: 王五
+    department: 前端技术部
+    domain: it
+    role_direction: 前端
+    avatar: 一位专注前端工程化与性能优化的工程师，擅长构建提速与首屏性能治理
+    stats:
+      total_contributions: 4
+      avg_solved_rate: 0.74
+      best_record: 构建提速 解决率 75%（已解决 6 / 未解决 2），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-11-27
+      workdays: 30
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_004
+    name: 赵六
+    department: 运维部
+    domain: it
+    role_direction: 运维
+    avatar: 一位负责可观测性与运维规范的运维工程师，关注日志治理与脱敏合规
+    stats:
+      total_contributions: 1
+      avg_solved_rate: 0.80
+      best_record: 日志规范 解决率 80%（已解决 4 / 未解决 1），L2
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-11-27
+      workdays: 30
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: true
+    created_at: 2026-10-19
+
+  - user_id: emp_005
+    name: 钱七
+    department: 后端技术部
+    domain: it
+    role_direction: 后端
+    avatar: 一位正在积累服务端实践经验的后端新人
+    stats:
+      total_contributions: 0
+      avg_solved_rate: 0.00
+      best_record: 暂无公开战绩
+    employment:
+      status: active
+      start_date: 2026-11-23     # 11-23 周一入职
+      end_date: 2026-11-27
+      workdays: 5
+    expert_consent:             # 新人无战绩：不发布专家画像
+      visibility: private
+      accept_requests: false
+      profile_status: draft
+      contact_preference: none
+      anonymous: false
+    created_at: 2026-11-23
+
+  - user_id: emp_006
+    name: 周九
+    department: 量化研究部
+    domain: investment
+    role_direction: 量化研究
+    avatar: 一位专注量化研究方法的研究员，擅长回测框架选型与因子有效性检验
+    stats:
+      total_contributions: 3
+      avg_solved_rate: 0.73
+      best_record: 回测框架选型 解决率 70%（已解决 7 / 未解决 3），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-11-27
+      workdays: 30
+    expert_consent:             # 同领域可见演示（investment 域）
+      visibility: domain
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_007
+    name: 吴十
+    department: 量化交易部
+    domain: investment
+    role_direction: 量化交易
+    avatar: 一位从事量化交易实践的交易员，关注择时策略框架与仓位管理
+    stats:
+      total_contributions: 2
+      avg_solved_rate: 0.54
+      best_record: 仓位管理 解决率 75%（已解决 3 / 未解决 1），L2
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-11-27
+      workdays: 30
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_008
+    name: 郑十一
+    department: 量化工程部
+    domain: investment
+    role_direction: 量化工程
+    avatar: 一位专注量化数据工程的工程师，擅长回测数据清洗与数据质量治理
+    stats:
+      total_contributions: 1
+      avg_solved_rate: 0.83
+      best_record: 回测数据清洗 解决率 83%（已解决 5 / 未解决 1），L2
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-11-27
+      workdays: 30
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_009
+    name: 陈一
+    department: 后端技术部
+    domain: it
+    role_direction: 后端
+    avatar: 一位负责支付与账务链路的资深后端，擅长分布式事务、幂等防重与对账差异定位
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.78
+      best_record: 分布式事务 解决率 78%（已解决 7 / 未解决 2），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_010
+    name: 林二
+    department: 后端技术部
+    domain: it
+    role_direction: 后端
+    avatar: 一位关注服务治理与配置化的后端工程师，擅长注册发现、配置中心与限流降级
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.70
+      best_record: 服务注册与发现 解决率 75%（已解决 6 / 未解决 2），L2
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_011
+    name: 黄三
+    department: 前端技术部
+    domain: it
+    role_direction: 前端
+    avatar: 一位主导前端监控与体验治理的前端负责人，擅长埋点体系、组件库与首屏性能
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.72
+      best_record: 前端监控 解决率 78%（已解决 7 / 未解决 2），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_012
+    name: 徐四
+    department: 前端技术部
+    domain: it
+    role_direction: 前端
+    avatar: 一位深耕前端构建与性能优化的工程师，关注构建缓存、懒加载与异常治理
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.68
+      best_record: 构建提速 解决率 86%（已解决 6 / 未解决 1），L2
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_013
+    name: 马五
+    department: 运维部
+    domain: it
+    role_direction: 运维
+    avatar: 一位负责云原生平台与安全基线的运维负责人，擅长容器化、K8s 排障与告警治理
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.81
+      best_record: 容器化部署 解决率 80%（已解决 8 / 未解决 2），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_014
+    name: 朱六
+    department: 基础设施部
+    domain: it
+    role_direction: 基础设施
+    avatar: 一位专注基础设施与配置治理的工程师，关注 K8s 稳定性、配置中心与日志规范
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.76
+      best_record: K8s排障 解决率 71%（已解决 5 / 未解决 2），L2
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_015
+    name: 胡七
+    department: 量化研究部
+    domain: investment
+    role_direction: 量化研究
+    avatar: 一位专注多因子研究与组合构建的研究员，擅长过拟合防范、因子检验与组合优化
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.74
+      best_record: 过拟合防范 解决率 78%（已解决 7 / 未解决 2），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19
+
+  - user_id: emp_016
+    name: 郭八
+    department: 量化交易部
+    domain: investment
+    role_direction: 量化交易
+    avatar: 一位负责实盘交易与风控落地的交易员，擅长交易成本分析、止损与仓位管理
+    stats:
+      total_contributions: 6
+      avg_solved_rate: 0.69
+      best_record: 交易成本分析 解决率 75%（已解决 6 / 未解决 2），L1
+    employment:
+      status: active
+      start_date: 2026-10-19
+      end_date: 2026-12-03
+      workdays: 34
+    expert_consent:
+      visibility: company
+      accept_requests: true
+      profile_status: published
+      contact_preference: im
+      anonymous: false
+    created_at: 2026-10-19

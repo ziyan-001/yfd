@@ -1,0 +1,24 @@
+user_id: emp_003
+nickname: 王五
+domain: it
+role: 前端高级
+active: true
+expert_topics:
+  - 构建提速
+  - 微前端
+  - 懒加载优化
+  - 首屏性能
+representative_track_record:
+  topic: 构建提速
+  resolve_rate: 0.75
+  resolved: 6
+  unresolved: 2
+  authority_level: L1
+  note: 前端域 L1 旗舰经验；另有「微前端」条目为 L3 冷启动（无验证数据）、「懒加载优化」last_verified 超过 180 天用于时效标灰演示
+total_resolved: 14
+total_unresolved: 5
+avg_resolve_rate: 0.74
+influence_score: 0.72
+avatar_description: 一位专注前端工程化与性能优化的工程师，擅长构建提速与首屏性能治理
+has_private_origin: false
+generated_at: "2026-11-30T00:00:00+08:00"

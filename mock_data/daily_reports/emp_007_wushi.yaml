@@ -1,0 +1,430 @@
+# 吴十（emp_007）日报 —— 覆盖全部在职工作日
+# 弧线：择时策略框架选型（disputed）→ 仓位管理 → 执行成本优化 → 监控看板 → 多策略组合 → 月度复盘；
+#       与周九在「择时策略框架」上结论相悖，11-06 双向呼应。
+# 每条 summary 50-150 字。
+
+user_id: emp_007
+name: 吴十
+employment: { start_date: 2026-10-19, end_date: 2026-11-27, workdays: 30 }
+
+daily_reports:
+  - report_id: DR_emp007_20261019
+    date: 2026-10-19
+    fragments: [F_emp007_20261019]
+    derived_experiences: []
+    pushed_public_refs: [crawl:vnpy_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：从实盘角度评估择时框架，重点关注执行成本与滑点对信号收益的侵蚀。
+      **关键动作与结果**：用近三个月真实成交回放测算，扣除双边手续费、滑点与冲击成本后信号收益由正转负，初步结论存疑；检索公开量化框架资料参考成本建模方法。
+      **风险与下一步**：滑点参数目前用的是经验值，需用更多真实成交样本校准，否则结论可能偏悲观或偏乐观。
+    status: confirmed
+    created_at: 2026-10-19 18:00:00
+    confirmed_at: 2026-10-19 18:30:00
+
+  - report_id: DR_emp007_20261020
+    date: 2026-10-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与柜台系统确认策略下单的费率、通道配置与最小成交单位。
+      **关键动作与结果**：逐项核对佣金、印花税、过户费与撤单规则，确认实盘撮合口径与回测假设一致，核对结论同步策略组确认。
+      **风险与下一步**：不同券商的费率与通道能力差异较大，跨券商部署时需重新测算成本，不能直接复用当前参数。
+    status: confirmed
+    created_at: 2026-10-20 18:00:00
+    confirmed_at: 2026-10-20 18:30:00
+
+  - report_id: DR_emp007_20261021
+    date: 2026-10-21
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：回测一个择时信号的历史表现，评估参数稳定性。
+      **关键动作与结果**：在参数网格上逐组回测，发现收益对窗口长度高度敏感，最优参数与相邻参数收益差超过一倍，标记需做稳健性与样本外检验后再上实盘。
+      **风险与下一步**：检验计划已排定下周执行，若稳健性不达标则直接放弃该信号，不做过拟合式调参。
+    status: confirmed
+    created_at: 2026-10-21 18:00:00
+    confirmed_at: 2026-10-21 18:30:00
+
+  - report_id: DR_emp007_20261022
+    date: 2026-10-22
+    fragments: [F_emp007_20261022]
+    derived_experiences: [A_emp007_001]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：实盘验证择时信号效果，检验回测结论是否成立。
+      **关键动作与结果**：小仓位运行两周，扣除滑点与冲击成本后收益为负，与回测差距明显，记录为 disputed 待与研究侧仲裁。
+      **风险与下一步**：需区分是信号本身失效还是成本过高，用联合回测拆解归因，否则双方会各执一词。
+    status: confirmed
+    created_at: 2026-10-22 18:00:00
+    confirmed_at: 2026-10-22 18:30:00
+
+  - report_id: DR_emp007_20261023
+    date: 2026-10-23
+    fragments: [F_emp007_20261023]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：反思择时框架在实盘与回测间的差异，定位归因。
+      **关键动作与结果**：把差异拆成冲击成本、信号延迟与成交价偏差三项，归因到前两项为主因，形成差异分析清单同步研究团队讨论。
+      **风险与下一步**：信号延迟依赖行情链路质量，需与数据团队确认延迟基线，否则实盘永远慢于回测。
+    status: confirmed
+    created_at: 2026-10-23 18:00:00
+    confirmed_at: 2026-10-23 18:30:00
+
+  - report_id: DR_emp007_20261026
+    date: 2026-10-26
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：参与产品净值核对，确认仓位与披露口径一致。
+      **关键动作与结果**：比对策略实际持仓与对外披露的组合明细，确认无超限持仓、无未披露调仓，核对结论归档供运营披露使用。
+      **风险与下一步**：申赎高峰期仓位与披露易出现时点差，需明确核对时点与冻结规则，避免披露数据与实盘不一致。
+    status: confirmed
+    created_at: 2026-10-26 18:00:00
+    confirmed_at: 2026-10-26 18:30:00
+
+  - report_id: DR_emp007_20261027
+    date: 2026-10-27
+    fragments: [F_emp007_20261027]
+    derived_experiences: []
+    pushed_public_refs: [crawl:se_position]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：设计基于波动率的动态仓位管理方案，控制组合回撤。
+      **关键动作与结果**：设定目标波动率区间，在高波动期按比例自动降仓，用两年历史数据回测验证；比对公开仓位管理方法，方案通过组内评审待灰度。
+      **风险与下一步**：降仓阈值需用极端行情校准，避免正常波动误触发降仓造成踏空，阈值与恢复条件需一并定义。
+    status: confirmed
+    created_at: 2026-10-27 18:00:00
+    confirmed_at: 2026-10-27 18:30:00
+
+  - report_id: DR_emp007_20261028
+    date: 2026-10-28
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：调整一个策略的开仓阈值与确认条件，改善风险收益比。
+      **关键动作与结果**：提高开仓阈值并增加连续两根 K 线确认，回测显示最大回撤下降、夏普提升，安排实盘小仓位观察一周，观察期未出现异常成交或超仓。
+      **风险与下一步**：一周样本偏短，行情特征未必代表常态，需延长观察至一个月再决定是否全量。
+    status: confirmed
+    created_at: 2026-10-28 18:00:00
+    confirmed_at: 2026-10-28 18:30:00
+
+  - report_id: DR_emp007_20261029
+    date: 2026-10-29
+    fragments: [F_emp007_20261029]
+    derived_experiences: [A_emp007_002]
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：仓位管理上线后验证组合回撤改善效果。
+      **关键动作与结果**：对比上线前后三个月，组合最大回撤下降约两成、波动率同步收敛，收益仅小幅下降，验证通过；调参与风险约束要点整理成文档供团队策略迭代参考。
+      **风险与下一步**：收益端仍有牺牲，需评估是否可接受，或在降仓幅度与收益之间寻找更优平衡点。
+    status: confirmed
+    created_at: 2026-10-29 18:00:00
+    confirmed_at: 2026-10-29 18:30:00
+
+  - report_id: DR_emp007_20261030
+    date: 2026-10-30
+    fragments: [F_emp007_20261030]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：截图记录仓位调整前后的净值曲线对比，形成归档证据。
+      **关键动作与结果**：对比显示波动显著下降而累计收益未显著受损，把前后净值曲线、回撤区间与关键调仓点截图归档到策略文档库。
+      **风险与下一步**：单一策略样本不足以证明方案普适，需在更多策略与产品线上验证后再推广。
+    status: confirmed
+    created_at: 2026-10-30 18:00:00
+    confirmed_at: 2026-10-30 18:30:00
+
+  - report_id: DR_emp007_20261102
+    date: 2026-11-02
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：配合风控复核组合的杠杆与个股集中度，确认合规。
+      **关键动作与结果**：逐项核对组合杠杆倍数、单票占比与前五大持仓集中度，确认均在合规限额内，复核结论归档供合规审计随时调阅。
+      **风险与下一步**：组合扩容后集中度容易超标，需在仓位分配环节设硬约束，而不是事后靠复核发现。
+    status: confirmed
+    created_at: 2026-11-02 18:00:00
+    confirmed_at: 2026-11-02 18:30:00
+
+  - report_id: DR_emp007_20261103
+    date: 2026-11-03
+    fragments: [F_emp007_20261103]
+    derived_experiences: []
+    pushed_public_refs: [crawl:vnpy_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：排查择时信号频繁触发导致的交易成本过高问题。
+      **关键动作与结果**：统计信号触发频次与单次成本，发现高频切换吞噬大部分收益，拟提高信号阈值并设最小持仓周期；比对公开框架资料，调参方案进入灰度验证。
+      **风险与下一步**：提高阈值会减少信号数量，需评估对择时覆盖度与回撤控制的影响，避免为降成本牺牲风控效果。
+    status: confirmed
+    created_at: 2026-11-03 18:00:00
+    confirmed_at: 2026-11-03 18:30:00
+
+  - report_id: DR_emp007_20261104
+    date: 2026-11-04
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘一笔异常成交，定位信号触发滞后的原因。
+      **关键动作与结果**：排查发现行情数据延迟约三秒，导致信号在错误价位触发，已通知数据团队修复并加行情延迟告警。
+      **风险与下一步**：告警阈值需按交易时段动态调整，避免盘中正常波动被误报为延迟，同时保证真实延迟能及时暴露。
+    status: confirmed
+    created_at: 2026-11-04 18:00:00
+    confirmed_at: 2026-11-04 18:30:00
+
+  - report_id: DR_emp007_20261105
+    date: 2026-11-05
+    fragments: [F_emp007_20261105]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：反思极端行情下仓位管理的失效场景，补充保护机制。
+      **关键动作与结果**：复盘发现波动率骤升时降仓信号滞后，计划补充波动率突变的熔断保护与临时降仓规则，下周评估。
+      **风险与下一步**：熔断可能加剧流动性冲击，需设恢复条件与人工复核通道，避免频繁开关造成额外交易成本。
+    status: confirmed
+    created_at: 2026-11-05 18:00:00
+    confirmed_at: 2026-11-05 18:30:00
+
+  - report_id: DR_emp007_20261106
+    date: 2026-11-06
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与研究团队讨论择时框架，交换实盘与回测视角的结论。
+      **关键动作与结果**：研究侧基于回测看好信号，交易侧指出滑点侵蚀后实盘为负，双方结论不一致，约定用联合回测数据仲裁。
+      **风险与下一步**：仲裁数据口径下周对齐，若成本假设与样本区间不统一，结论仍难收敛。
+    status: confirmed
+    created_at: 2026-11-06 18:00:00
+    confirmed_at: 2026-11-06 18:30:00
+
+  - report_id: DR_emp007_20261109
+    date: 2026-11-09
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理本月交易成本明细，分析成本结构。
+      **关键动作与结果**：按策略统计滑点、冲击成本与手续费占比，发现两个策略冲击成本明显偏高，识别为优化对象并建议排入下月迭代。
+      **风险与下一步**：冲击成本与下单方式、单笔规模强相关，需按策略规模分别测算，不能用统一系数估算。
+    status: confirmed
+    created_at: 2026-11-09 18:00:00
+    confirmed_at: 2026-11-09 18:30:00
+
+  - report_id: DR_emp007_20261110
+    date: 2026-11-10
+    fragments: [F_emp007_20261110]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：搭建策略实时监控看板，覆盖核心运行指标。
+      **关键动作与结果**：看板包含净值、仓位、成交与告警四类指标，支持按策略筛选，截图记录运行状态，并嵌入值班群供实时查看。
+      **风险与下一步**：看板指标刷新延迟尚未验证，需压测高频行情下的表现，避免关键时刻数据滞后。
+    status: confirmed
+    created_at: 2026-11-10 18:00:00
+    confirmed_at: 2026-11-10 18:30:00
+
+  - report_id: DR_emp007_20261111
+    date: 2026-11-11
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：优化监控告警的收敛规则，减少噪音干扰。
+      **关键动作与结果**：合并同源重复告警、设置静默期与聚合窗口，避免干扰交易时段的判断，上线后连续观察告警量下降约三成。
+      **风险与下一步**：静默期可能掩盖真实故障，需保留高优先级告警的直通通道，并定义升级规则。
+    todo: [完成告警收敛规则上线并观察两日]
+    status: confirmed
+    created_at: 2026-11-11 18:00:00
+    confirmed_at: 2026-11-11 18:30:00
+
+  - report_id: DR_emp007_20261112
+    date: 2026-11-12
+    fragments: [F_emp007_20261112]
+    derived_experiences: []
+    pushed_public_refs: [crawl:vnpy_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘择时框架一个月表现，判断是否继续使用。
+      **关键动作与结果**：统计实盘综合成本后的收益与回撤，发现收益不显著、回撤控制也一般，考虑弃用或改造，暂保留观察；比对公开框架资料寻找改进方向。
+      **风险与下一步**：观察期延长至下周，需提前明确弃用或改造的判定标准，避免无限期拖延。
+    status: confirmed
+    created_at: 2026-11-12 18:00:00
+    confirmed_at: 2026-11-12 18:30:00
+
+  - report_id: DR_emp007_20261113
+    date: 2026-11-13
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与运营确认产品申赎对策略仓位的影响，制定流动性预案。
+      **关键动作与结果**：梳理大额申赎的时间分布与仓位占用，制定流动性缓冲比例与应急减仓预案，纳入风控日常检查清单。
+      **风险与下一步**：大额赎回场景下的减仓顺序尚未演练，需与运营做一次联合演练，确认执行时效。
+    status: confirmed
+    created_at: 2026-11-13 18:00:00
+    confirmed_at: 2026-11-13 18:30:00
+
+  - report_id: DR_emp007_20261116
+    date: 2026-11-16
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：评估多策略组合的相关性矩阵，寻找分散化机会。
+      **关键动作与结果**：计算各策略日收益的滚动相关性，筛出三组低相关组合，输出候选组合清单供投资经理筛选。
+      **风险与下一步**：相关性在极端行情容易同步上升，需做压力测试，确认分散化在危机时仍然有效。
+    status: confirmed
+    created_at: 2026-11-16 18:00:00
+    confirmed_at: 2026-11-16 18:30:00
+
+  - report_id: DR_emp007_20261117
+    date: 2026-11-17
+    fragments: [F_emp007_20261117]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：设计多策略组合的仓位分配方案，控制集中度风险。
+      **关键动作与结果**：基于波动率倒数加权分配仓位，并设单策略仓位上限与相关性约束，方案通过组内评审待小仓位验证。
+      **风险与下一步**：波动率加权在低波动期会放大仓位，需设绝对上限兜底，避免组合整体杠杆失控。
+    status: confirmed
+    created_at: 2026-11-17 18:00:00
+    confirmed_at: 2026-11-17 18:30:00
+
+  - report_id: DR_emp007_20261118
+    date: 2026-11-18
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：回测组合方案的历史表现，验证风险收益目标。
+      **关键动作与结果**：回测显示最大回撤与年化收益均符合预期，准备进入小仓位试运行，并制定试运行期间的观测指标与告警阈值。
+      **风险与下一步**：回测未覆盖策略同时失效的场景，需补相关性飙升与流动性枯竭的压力测试。
+    status: confirmed
+    created_at: 2026-11-18 18:00:00
+    confirmed_at: 2026-11-18 18:30:00
+
+  - report_id: DR_emp007_20261119
+    date: 2026-11-19
+    fragments: [F_emp007_20261119]
+    derived_experiences: []
+    pushed_public_refs: [crawl:vnpy_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：对比研究团队与交易团队对择时的不同结论，梳理分歧。
+      **关键动作与结果**：把分歧归纳为参数敏感、滑点侵蚀与样本外失效三类问题，逐条列出双方证据；比对公开资料，分歧点整理待联合回测仲裁。
+      **风险与下一步**：分歧核心在成本假设，需先统一成本模型再仲裁，否则各说各话。
+    status: confirmed
+    created_at: 2026-11-19 18:00:00
+    confirmed_at: 2026-11-19 18:30:00
+
+  - report_id: DR_emp007_20261120
+    date: 2026-11-20
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理交易月报素材，汇总本月交易侧表现。
+      **关键动作与结果**：汇总各策略表现、仓位调整过程与成本分析，补充下月交易成本优化建议与排期，供月度复盘会议使用。
+      **风险与下一步**：成本优化与收益目标存在冲突，需在复盘会上明确优先级，避免两头都要导致方向摇摆。
+    status: confirmed
+    created_at: 2026-11-20 18:00:00
+    confirmed_at: 2026-11-20 18:30:00
+
+  - report_id: DR_emp007_20261123
+    date: 2026-11-23
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：参加月度交易复盘，汇报交易侧进展。
+      **关键动作与结果**：汇报择时框架争议的最新进展与仓位管理的量化效果，听取团队意见，团队认可效果并同意下月继续优化。
+      **风险与下一步**：择时争议仍未闭环，需在下月仲裁会上给出明确结论，避免长期悬而未决影响策略排期。
+    status: confirmed
+    created_at: 2026-11-23 18:00:00
+    confirmed_at: 2026-11-23 18:30:00
+
+  - report_id: DR_emp007_20261124
+    date: 2026-11-24
+    fragments: [F_emp007_20261124]
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：复盘本月仓位管理对收益与回撤的贡献。
+      **关键动作与结果**：对比波动率加权方案与等权方案，确认加权方案在回撤控制上更优且收益损失可接受，拟推广到其他产品线，推广前先做小范围验证。
+      **风险与下一步**：不同产品线的波动特征不同，参数需按产品线重新校准，不能直接复制。
+    status: confirmed
+    created_at: 2026-11-24 18:00:00
+    confirmed_at: 2026-11-24 18:30:00
+
+  - report_id: DR_emp007_20261125
+    date: 2026-11-25
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：与研究团队同步择时争议的最新进展，推进仲裁。
+      **关键动作与结果**：准备联合回测方案与对比口径，约定下周评审仲裁，评审材料发相关成员提前审阅。
+      **风险与下一步**：若仲裁仍无共识，需升级到投研负责人决策，避免争议无限期拖延。
+    status: confirmed
+    created_at: 2026-11-25 18:00:00
+    confirmed_at: 2026-11-25 18:30:00
+
+  - report_id: DR_emp007_20261126
+    date: 2026-11-26
+    fragments: [F_emp007_20261126]
+    derived_experiences: []
+    pushed_public_refs: [crawl:vnpy_docs]
+    contains_sensitive: false
+    summary: |
+      **今日重点**：整理择时框架的争议点清单，为仲裁做准备。
+      **关键动作与结果**：归纳参数敏感、滑点侵蚀、样本外失效三类问题，附双方数据证据；比对公开资料，仲裁材料发研究团队准备。
+      **风险与下一步**：样本外失效的判定标准未统一，需在仲裁前定义清楚，否则无法得出可比结论。
+    status: confirmed
+    created_at: 2026-11-26 18:00:00
+    confirmed_at: 2026-11-26 18:30:00
+
+  - report_id: DR_emp007_20261127
+    date: 2026-11-27
+    fragments: []
+    derived_experiences: []
+    pushed_public_refs: []
+    contains_sensitive: false
+    summary: |
+      **今日重点**：月度收尾，归档本月交易记录与监控截图。
+      **关键动作与结果**：更新策略监控指标基线供下月对比分析，确认各策略运行指标均在合规阈值内，整理归档交易记录与截图。
+      **风险与下一步**：基线只覆盖本月行情特征，下月若发生风格切换需重新校准，不能直接沿用。
+    status: confirmed
+    created_at: 2026-11-27 18:00:00
+    confirmed_at: 2026-11-27 18:30:00
